@@ -1,0 +1,131 @@
+ExamHub Phase 7 Evidence - Integration Checks
+Date: 2026-11-25
+Status: Complete
+
+Source files changed in Phase 7
+None.
+
+Deployment files changed in Phase 7
+None.
+
+Evidence file added
+D:\ExamHubProject\ExamHub\WebContent\evidence\phase7\integration-evidence.txt
+
+Scope checked
+- Login page: login.html
+- Student pages: dashboard.html, results.html, transcript.html
+- Lecturer pages: dashboard.html, class-results.html, marks-entry.html
+- Registrar pages: dashboard.html, students.html, results.html, statistics.html, xml-export.html
+- Shared CSS: style.css, auth.css, dashboard.css, responsive.css, transcript.css
+- Shared JS: app.js, login.js, marks-model.js, student-results.js, student-transcript.js,
+  lecturer-dashboard.js, class-results.js, marks-view.js, marks-controller.js,
+  registrar.js, xml-export.js
+- Vendor assets: chart.umd.min.js and QUnit 2.24.1 JS/CSS
+- QUnit harness and test files
+
+Static integration checks
+- All 12 application pages passed the combined static check.
+- Required script IDs were present on every page.
+- No duplicate IDs were found.
+- No external HTTP/HTTPS references were found.
+- No broken local CSS, JS, image or page references were found.
+- No static data-student-id attributes were found.
+- Meta description, profile-copy wrapper and ULK badge were present on all role pages.
+- Grading values were unchanged wherever present:
+  pass 50, CA max 40, exam max 60, grade minimums 80/60/50,
+  labels FIRST_CLASS/MIDDLE_CLASS/LOWER_CLASS/FAILED.
+- CSS classes used by the redesign are defined:
+  preview-badge, profile-copy, stat-top, stat-icon.
+- data-page values:
+  student-dashboard, student-results, student-transcript,
+  dashboard, class-results, marks,
+  registrar-dashboard, registrar-students, registrar-results,
+  registrar-statistics, registrar-xml.
+- Sidebar action/section values without a page target were expected:
+  logout, modules, profile, results, transcript.
+  Browser checks confirmed exactly one active navigation item on every role page.
+- Login form contract remained action="login" and method="post".
+- XML download link remained /ExamHub/export/results with the download attribute.
+
+Browser integration checks
+- Login: title "Sign In - ExamHub", all 11 required IDs present.
+- Password toggle check passed:
+  before = password, eye icon visible, eye-off hidden, aria-pressed false;
+  after click = text, eye icon hidden, eye-off visible, aria-pressed true;
+  after second click = restored password state.
+- Student dashboard: active nav student-dashboard, namespaces ExamHubMarks and ExamHubStudent.
+- Student results: active nav student-results, namespaces ExamHubMarks and ExamHubStudent.
+- Student transcript: active nav student-transcript, namespaces ExamHubMarks and ExamHubStudent.
+- Lecturer dashboard: active nav dashboard, namespace ExamHubLecturerDashboard.
+- Lecturer class results: active nav class-results, namespaces ExamHubMarks and ExamHubClassResults.
+- Lecturer marks entry: active nav marks, namespace ExamHubMarks.
+- Registrar dashboard: active nav registrar-dashboard, namespaces ExamHubMarks and ExamHubRegistrar.
+- Registrar students: active nav registrar-students, namespaces ExamHubMarks and ExamHubRegistrar.
+- Registrar results: active nav registrar-results, namespaces ExamHubMarks and ExamHubRegistrar.
+- Registrar statistics: active nav registrar-statistics, namespaces ExamHubMarks and ExamHubRegistrar.
+- Registrar XML: active nav registrar-xml, namespace ExamHubXmlReports.
+- On every role page, programmatic click checks passed for:
+  sidebar collapse and restore,
+  mobile sidebar open and overlay close,
+  profile menu open and outside close.
+- Local file preview console errors were only expected fetch blocks for API/export URLs
+  because file:// has no authenticated HTTP session.
+- No JavaScript syntax or reference errors were seen.
+
+QUnit checks
+- Local file preview result:
+  17 tests completed, 0 failed, 0 skipped, 0 todo.
+  41 assertions of 41 passed, 0 failed.
+- HTTP result from http://localhost:8080/ExamHub/tests/qunit/qunit.html:
+  17 tests completed, 0 failed, 0 skipped, 0 todo.
+  41 assertions of 41 passed, 0 failed.
+- No QUnit console errors.
+
+Deployment hash checks
+Source root: D:\ExamHubProject\ExamHub\WebContent
+Deployed root: D:\ExamHubProject\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ExamHub
+- FILES_CHECKED=35
+- HASH_MATCHES=35
+- MISMATCHES=none
+- MISSING=none
+- No deployment copy was needed in Phase 7.
+
+HTTP checks on http://localhost:8080/ExamHub
+Public paths returned 200:
+- / and /login.html
+- all checked CSS files
+- all checked JS files
+- all checked vendor assets
+- /tests/qunit/qunit.html and both QUnit test JS files
+Protected pages returned 302 without login:
+- /student/dashboard.html
+- /student/results.html
+- /student/transcript.html
+- /lecturer/dashboard.html
+- /lecturer/class-results.html
+- /lecturer/marks-entry.html
+- /registrar/dashboard.html
+- /registrar/students.html
+- /registrar/results.html
+- /registrar/statistics.html
+- /registrar/xml-export.html
+Protected actions returned 401 without login:
+- /api/profile
+- /api/student/results
+- /api/student/transcript
+- /api/lecturer/results
+- /api/registrar/data
+- /export/results
+- /logout returned 302.
+
+Problems found and limitations
+- No functional integration problem was found.
+- Real authenticated role data rendering was not performed because no credentials or session were used.
+- Real marks save, result filtering and XML export actions were not performed.
+- The pre-existing browser tab for http://192.168.1.76:8080/ExamHub/login.html still showed
+  502 Bad Gateway. localhost:8080 checks worked.
+- Git remains unavailable on PATH and this workspace is not a Git repository, so no commit was created.
+- All project changes remain uncommitted.
+
+Final phase state
+Phase 7 integration is complete. No further redesign phase is planned.

@@ -1,0 +1,143 @@
+EXAMHUB PHASE 4 STUDENT PORTAL EVIDENCE
+=======================================
+
+Date: 2026-11-25
+Application base: http://localhost:8080/ExamHub
+Tomcat: running with the existing Eclipse WTP CATALINA_BASE; port 8080 listening.
+
+Files changed
+-------------
+- WebContent/student/dashboard.html
+- WebContent/student/results.html
+- WebContent/student/transcript.html
+
+Student portal improvements
+---------------------------
+- Added a consistent university context badge to the dashboard and results page heads:
+  "Kigali Independent University · ULK".
+- Added a semantic profile-copy wrapper in the topbar so the profile name and role stay
+  grouped and left-aligned as the shared profile API replaces the fallback values.
+- Added semantic icons to the four summary cards using the existing stat-top/stat-icon
+  components, without changing any summary value or calculation.
+- Added aria-label to the student identity banner and aria-labelledby to the results
+  panels, with matching heading IDs.
+- Kept the existing student identity banner, live-data note,Refresh control, results
+  table, transcript document, signature lines and print control intact.
+
+Preserved behaviour and contracts
+---------------------------------
+- Body data-page values remain student-dashboard, student-results and student-transcript.
+- Body data-title values remain Student Dashboard, My Results and Academic Transcript.
+- API endpoints remain /ExamHub/api/student/results and /ExamHub/api/student/transcript.
+- All grading configuration data attributes remain unchanged: pass mark 50, CA max 40,
+  exam max 60, grade boundaries 80/60/50 and the FIRST_CLASS/MIDDLE_CLASS/LOWER_CLASS/
+  FAILED labels.
+- Required IDs used by app.js, student-results.js and student-transcript.js remain present.
+- Script sources and versions remain app.js?v=5, marks-model.js, student-results.js?v=2
+  and student-transcript.js.
+- Table columns remain eight: code, name, credits, CA, exam, total, grade and status.
+- Student identity still comes only from the authenticated session through the profile
+  and student APIs. No data-student-id attribute, hidden field, query parameter or URL
+  value was added.
+- No external stylesheet, script or font link was added.
+- No new button or nonfunctional interaction was added.
+- Shared dashboard.css was restored unchanged after a temporary check; Phase 4 changed
+  only the three student HTML files.
+- No backend, database, endpoint, grading, endpoint or authentication logic was changed.
+
+Static checks
+-------------
+- Required IDs: none missing on any of the three pages.
+- aria-labelledby targets: none missing.
+- Table headers with scope="col": 8 on each page.
+- Profile-copy wrapper: present on each page.
+- Script versions: unchanged and present.
+- External links: 0.
+- data-student-id attribute: absent.
+- Hidden student ID field: absent.
+- dashboard.css source hash matches the deployed Phase 2 asset: true.
+
+Browser checks
+--------------
+Checked with local file previews because an unauthenticated HTTP request correctly
+redirects to the login page.
+
+- Titles: "Student Dashboard - ExamHub", "My Results - ExamHub" and
+  "Academic Transcript - ExamHub".
+- Topbar titles are driven by data-title and match each page.
+- Active navigation by data-nav:
+  - dashboard: student-dashboard
+  - results: student-results
+  - transcript: student-transcript
+- Required IDs from app.js/student-results.js/student-transcript.js: present.
+- window.ExamHubStudent loaded: true on all pages.
+- StudentPage and calculateWeightedAverage functions: present on all pages.
+- TranscriptPage function: present only on transcript.html.
+- calculateWeightedAverage([]) returns null as expected.
+- Console messages were only two "net::ERR_BLOCKED_BY_CLIENT" resource messages on each
+  file preview. These are expected because file:// cannot call /ExamHub/api/profile or
+  the student API without an authenticated HTTP session. No JavaScript syntax errors
+  were reported.
+- Results/transcript feedback correctly shows the API fetch failure fallback in file preview.
+
+Interactive shell checks on dashboard.html
+------------------------------------------
+- Collapse sidebar click: body.sidebar-collapsed=true and aria-pressed=true.
+- Restore sidebar click: body.sidebar-collapsed=false and aria-pressed=false.
+- Open profile menu click: profileMenu.open=true and aria-expanded=true.
+- Close profile menu click: profileMenu.open=false and aria-expanded=false.
+- Mobile menu button programmatic click: body.sidebar-open=true and aria-expanded=true.
+- Mobile overlay click: body.sidebar-open=false and aria-expanded=false.
+- Print dialog was not opened; the existing Print Transcript button was only verified as present.
+
+HTTP checks
+-----------
+- /login.html: 200
+- /assets/css/style.css?v=5: 200
+- /assets/css/dashboard.css?v=5: 200
+- /assets/css/responsive.css?v=5: 200
+- /assets/css/transcript.css?v=5: 200
+- /assets/js/app.js?v=5: 200
+- /assets/js/student-results.js?v=2: 200
+- /assets/js/student-transcript.js: 200
+
+Unauthenticated student pages still redirect as expected:
+- /student/dashboard.html: 302
+- /student/results.html: 302
+- /student/transcript.html: 302
+
+The in-app browser was also used once for /student/dashboard.html: it received 302 and
+followed the redirect to /login.html, which loaded with its Phase 3 assets at 200.
+
+Deployment checks
+-----------------
+All three changed source files were copied to the active Tomcat staging deployment
+and verified with SHA-256 hashes.
+
+- student/dashboard.html
+  Source:      AEB0A044D5B6E8448FDEE3E3B0A27A0A02BDD8E2155BADA7DE1D09762F9DFA24
+  Deployed:    AEB0A044D5B6E8448FDEE3E3B0A27A0A02BDD8E2155BADA7DE1D09762F9DFA24
+  Match:       true
+
+- student/results.html
+  Source:      5A75F38BF4C9CCBD7F6612893FC4E5534F73539A227D66C0BDF0EEF5501F482B
+  Deployed:    5A75F38BF4C9CCBD7F6612893FC4E5534F73539A227D66C0BDF0EEF5501F482B
+  Match:       true
+
+- student/transcript.html
+  Source:      92B6DA5AD1E82B44E35A66F18F6151526C98876A3C30D0C008F485EFD007254B
+  Deployed:    92B6DA5AD1E82B44E35A66F18F6151526C98876A3C30D0C008F485EFD007254B
+  Match:       true
+
+- Files published: 3.
+- All hashes match: true.
+
+Checks not performed
+--------------------
+- Authenticated student-page rendering with real results was not performed because no
+  credentials or valid session were used.
+- Real student API data rendering was not performed.
+- QUnit was not rerun because this phase changed only student HTML markup.
+- The browser print dialog was not opened.
+
+No database records or schema were changed in this phase.

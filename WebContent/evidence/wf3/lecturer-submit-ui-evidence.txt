@@ -1,0 +1,117 @@
+ExamHub Workflow WF3 Evidence - Lecturer Submit UI
+Date: 2026-11-25
+Status: Complete
+
+Source files added
+- WebContent/assets/css/workflow.css
+
+Source files changed
+- WebContent/lecturer/marks-entry.html
+- WebContent/assets/js/marks-model.js
+- WebContent/assets/js/marks-view.js
+- WebContent/assets/js/marks-controller.js
+
+Deployment files changed
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/lecturer/marks-entry.html
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/css/workflow.css
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/js/marks-model.js
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/js/marks-view.js
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/js/marks-controller.js
+
+No Java, SQL, servlet mapping or XML files were changed in WF3.
+
+UI added
+- "Review Status" badge in the selected-module information panel.
+- "Submit for Review" button in the marks footer.
+- data-submit-url="/ExamHub/api/lecturer/submit" on the marks page body.
+- Small workflow stylesheet loaded only by the marks page.
+
+UI behaviour added
+- Workflow state is derived from the result rows loaded from the lecturer API.
+- Badge shows Draft, Submitted, Approved, Rejected or No saved results, with a row count.
+- Submit button is enabled only for saved DRAFT or REJECTED rows on the live server.
+- Submit button is disabled while there are unsaved changes, after submission, after approval,
+  when no saved results exist, or when no live submit URL is configured.
+- Submit posts one JSON body { moduleId } to /api/lecturer/submit.
+- Successful submit updates the local model to SUBMITTED and shows the server message.
+- Failed submit shows a safe error message and leaves the local state unchanged.
+- Saving changed marks locally marks those rows as DRAFT.
+
+Verification performed
+- node --check passed for marks-model.js, marks-view.js and marks-controller.js.
+- Static HTML check on marks-entry.html:
+  ID_COUNT=26
+  DUPLICATE_IDS=none
+  LOCAL_FILE_REFS=12
+  MISSING_REFS=none
+  EXTERNAL_REFS=0
+- Required markup and versioned references were present:
+  submitButton=True
+  moduleWorkflowStatus=True
+  data-submit-url=True
+  workflow.css?v=1=True
+  marks-model.js?v=5=True
+  marks-view.js?v=2=True
+  marks-controller.js?v=5=True
+- QUnit at http://localhost:8080/ExamHub/tests/qunit/qunit.html:
+  17 tests completed, 0 failed, 0 skipped, 0 todo.
+  41 assertions of 41 passed, 0 failed.
+  Browser console errors: none.
+- Authenticated lecturer session established with the documented demo account.
+  Credentials are not recorded in this evidence file.
+- Live marks page over HTTP:
+  GET /api/lecturer/results -> 200
+  Rows loaded: 8
+  Save state: All changes saved
+  Review status: Approved (8)
+  Submit button: disabled
+  Submit title: All saved results are already approved.
+  Browser console errors: none.
+- Unsaved-change guard on the live page:
+  Edited one CA input without saving.
+  Save state changed to: Unsaved changes.
+  Submit button stayed disabled.
+  Submit title changed to: Save all changes before submitting.
+  Cancel Changes restored: All changes saved.
+  No save request was sent and no marks were changed.
+- Controlled DRAFT state check:
+  One existing approved result was temporarily set to DRAFT with its original workflow
+  fields saved locally.
+  Page reload showed Review status: Draft (1) and Submit button enabled with title
+  "Submit all saved results for registrar review."
+  The browser fetch function was stubbed before clicking Submit, so no real submit
+  request reached the server.
+  Clicking Submit produced stubCalls=1, feedback "WF3 UI check: second submit request prepared.",
+  Review status "Submitted (1)", and the button became disabled with title
+  "Already submitted and waiting for registrar review."
+  Browser network log for /api/lecturer/submit: no request.
+  Browser console errors: none.
+  The original workflow fields were restored exactly.
+- Final database check:
+  APPROVED=32
+  results=32
+  DRAFT, SUBMITTED and REJECTED rows: none.
+
+Problems found and resolved
+- Stale browser draft storage overrode server workflow state after the mocked submit.
+  Cause: MarksModel.clearDraft() ignored its moduleId argument and used this.moduleId,
+  which was null after setCatalog(). The controller called clearDraft(module.id), but the
+  model removed the wrong localStorage key. Fixed by making clearDraft(moduleId) use the
+  supplied id. After the fix, a reload correctly showed Approved (8) again.
+- The Submit button title was not refreshed when a mark was edited.
+  Cause: handleMarkInput() updated the save state but not the workflow controls.
+  Fixed by adding updateWorkflowControls() and calling it from both refreshAll() and
+  handleMarkInput(). Verified with the unsaved-change guard check above.
+
+Limitations
+- The live Submit click was intercepted with a local fetch stub. This verified UI wiring
+  without changing academic data. The real submit endpoint was already verified in WF2.
+- No real marks were saved during WF3 and no result was permanently moved out of APPROVED.
+- QUnit covers model logic only; marks-view.js and marks-controller.js were verified through
+  the browser checks listed above.
+- Git remains unavailable on PATH and the workspace is not a Git repository, so no commit
+  was created.
+
+Final WF3 state
+The lecturer marks page now shows workflow state and can submit a whole selected module
+for registrar review. WF3 is complete.

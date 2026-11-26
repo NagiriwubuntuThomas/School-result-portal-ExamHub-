@@ -1,0 +1,51 @@
+EXAMHUB XML / XSLT BROWSER VERIFICATION
+========================================
+
+Date: 2026-11-24
+Page: http://localhost:8080/ExamHub/registrar/xml-export.html
+Session: registrar alice, authenticated through /ExamHub/login
+Browser: in-app Chromium attached to this OpenCode session
+Sidebar link: registrar dashboard "XML Export" -> xml-export.html, verified
+
+XMLHttpRequest responses
+------------------------
+GET  /ExamHub/export/results                         200
+GET  /ExamHub/xml/xslt/student-transcript.xsl        200
+GET  /ExamHub/xml/xslt/class-list-by-module.xsl      200
+GET  /ExamHub/xml/xslt/plain-text-results.xsl        200
+
+Feedback text
+-------------
+XML and XSLT loaded with XMLHttpRequest.
+
+Rendered output checks
+----------------------
+Raw XML text length: 13499 characters
+Student dropdown options: 8
+Student transcript heading: Academic Transcript
+Student transcript rows: 4
+Class-list module headings: 4
+Class-list student rows: 32
+Plain-text first line: REGISTRATION|MODULE|CA|EXAM|TOTAL|GRADE|STATUS
+Plain-text data lines including header: 33
+
+Console errors
+--------------
+0
+
+Security evidence from curl.exe
+-------------------------------
+Unauthenticated GET /export/results: 401 {"error":"AUTHENTICATION_REQUIRED"}
+Student GET /export/results:         403 {"error":"FORBIDDEN"}
+Registrar GET /export/results:       200 application/xml;charset=UTF-8
+
+XSD validation evidence
+-----------------------
+See xsd-validation-results.txt.
+Valid live export accepted; deliberately invalid caMark rejected.
+
+Screenshot note
+---------------
+The browser screenshot tool could not capture this tab because it requires a
+visible desktop window. This file records the checks that were observed in the
+browser session.

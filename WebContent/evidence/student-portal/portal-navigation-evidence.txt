@@ -1,0 +1,77 @@
+ExamHub Student Portal Navigation Evidence
+Date: 2026-11-25
+
+Scope
+- Checked the existing student dashboard navigation against the requested list.
+- Added the missing items as real pages backed by the existing live APIs.
+- Updated every student page to use the same navigation labels, links and keys.
+- Replaced fake notification buttons and fake profile links with real page links.
+
+Files changed
+- ExamHub/WebContent/student/dashboard.html
+- ExamHub/WebContent/student/results.html
+- ExamHub/WebContent/student/transcript.html
+- ExamHub/WebContent/student/my-modules.html (new)
+- ExamHub/WebContent/student/notifications.html (new)
+- ExamHub/WebContent/student/profile.html (new)
+- ExamHub/WebContent/assets/js/student-portal.js (new)
+- ExamHub/WebContent/evidence/student-portal/portal-navigation-evidence.txt (new)
+
+Requested navigation verified on all six student pages
+Group title: Student Portal
+1. Dashboard -> dashboard.html
+2. My Modules -> my-modules.html
+3. My Results -> results.html
+4. My Transcript -> transcript.html
+5. Notifications -> notifications.html
+6. My Profile -> profile.html
+7. Logout -> /ExamHub/logout
+
+Static checks
+- node --check on assets/js/student-portal.js: OK.
+- Exact nav keys on every page: student-dashboard, student-modules,
+  student-results, student-transcript, student-notifications, student-profile, logout.
+- Exact nav labels on every page: Dashboard, My Modules, My Results,
+  My Transcript, Notifications, My Profile, Logout.
+- Duplicate HTML IDs: none.
+- Missing local href/src targets: none.
+- Fake href="#": none.
+- Mojibake markers: none.
+- data-page on each page matches one active [data-nav] link.
+
+Browser checks with an authenticated Thomas (STUDENT) session
+- dashboard.html: active Dashboard; 4 live result rows; feedback:
+  "Your results loaded successfully."
+- results.html: active My Results; 4 live result rows; feedback:
+  "Your results loaded successfully."
+- my-modules.html: active My Modules; 4 live rows; cards showed
+  4 released modules, 4 released results, 4 passed, average 84.50.
+- transcript.html: active My Transcript; 4 live transcript rows; feedback:
+  "Transcript loaded from the server."
+- notifications.html: active Notifications; 0 notices because the live API
+  returned 0 result rows with a reviewedAt timestamp. No notices were invented.
+- profile.html: active My Profile; displayed Thomas Dev, ULK/2026/001 and
+  Kigali Independent University (ULK) from /ExamHub/api/profile.
+- /ExamHub/api/student/results: HTTP 200; 4 rows for the session student;
+  0 rows had reviewedAt.
+- Topbar notification control is a real link to notifications.html on all pages.
+- Profile menu links are real links on all pages.
+- Console errors: none on any of the six pages.
+- Failed, 4xx or 5xx network requests: none on any of the six pages.
+
+Regression check
+- QUnit: http://localhost:8080/ExamHub/tests/qunit/qunit.html
+- Result: 17 tests completed, 41 assertions passed, 0 failed, 0 skipped, 0 todo.
+
+Deployment
+- Changed source files copied to Tomcat staging:
+  .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub
+- SHA-256 comparison between source and staging files: OK.
+
+Notes
+- No backend, API or business-logic changes were needed.
+- Student identity still comes only from examhub.studentId in the session.
+- My Modules is derived only from the live student results API.
+- Notifications are derived only from live rows with a registrar release timestamp.
+- Internal review notes are not shown to students.
+- No credentials are recorded in this evidence file.

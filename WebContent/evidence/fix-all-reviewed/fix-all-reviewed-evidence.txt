@@ -1,0 +1,164 @@
+ExamHub fix-all-reviewed evidence
+Date: 2026-11-26
+Mode: UI/JavaScript fixes after the read-only page review. No backend source files were changed.
+Result: all seven reported problems were fixed and verified.
+
+Problems fixed
+
+1. Registrar account links were placeholders
+- Added real pages: registrar/profile.html, registrar/settings.html and registrar/notifications.html.
+- Replaced href="#" Profile/Settings links on registrar pages with working links.
+- Added Settings and Notifications navigation items to registrar pages.
+- registrar/xml-export.html now uses the same profile menu structure as the other registrar pages.
+- Registrar settings is read-only because /api/profile has no editable preferences or update endpoint. No fake save button was added.
+
+2. Notification buttons were inert
+- Converted lecturer and registrar notification buttons into anchors with href="notifications.html".
+- Added Notifications navigation items to lecturer pages and profile-menu notification links.
+- Removed the fake notification-dot element.
+- lecturer/notifications.html reads only /ExamHub/api/lecturer/results. It never calls POST /api/lecturer/submit.
+- registrar/notifications.html reads the raw /ExamHub/api/registrar/review response; registrar.js continues to strip workflow fields where they are not needed.
+
+3. Marks entry draft restore could not work
+- marks-model.js uses a signature-based restore that ignores stale drafts after a live API load.
+- marks-controller.js persists in-progress edits after input and after Add Row, Delete Row, Cancel and Save actions.
+- Verified with a browser reload: an edited CA mark was restored from localStorage and no write request was sent.
+
+4. Marks entry Add Row could use the demo catalog
+- marks-model.js now offers live catalog students after setCatalog() receives API data.
+- No hard-coded demo student list is used when live data is present.
+
+5. Class Results module list was still hard-coded
+- class-results.js now reads modules and rows from /ExamHub/api/lecturer/results.
+- The module dropdown and module averages use live data.modules.
+- Verified in the browser: 8 live result rows and live module averages were displayed.
+
+6. Inconsistent app.js cache version
+- All 29 HTML files now reference ../assets/js/app.js?v=6.
+- Changed JavaScript references were also versioned: marks-model.js?v=6, marks-controller.js?v=6, class-results.js?v=2, student-portal.js?v=2, lecturer-portal.js?v=3 and registrar-notifications.js?v=1.
+
+7. Malformed table row in My Modules
+- student-portal.js now wraps the Pass/Fail badge in a td cell.
+- Verified in the browser: the first My Modules row has 7 valid td cells.
+
+Files changed in this fix phase
+
+New pages and script
+- WebContent/registrar/profile.html
+- WebContent/registrar/settings.html
+- WebContent/registrar/notifications.html
+- WebContent/lecturer/notifications.html
+- WebContent/assets/js/registrar-notifications.js
+
+Changed scripts
+- WebContent/assets/js/marks-model.js
+- WebContent/assets/js/marks-controller.js
+- WebContent/assets/js/class-results.js
+- WebContent/assets/js/student-portal.js
+- WebContent/assets/js/lecturer-portal.js
+
+Changed HTML
+- All role pages under WebContent/lecturer/, WebContent/registrar/ and WebContent/student/ were checked; the affected pages were updated for working notification/account links, navigation items and consistent asset versions.
+- A total of 29 HTML files were checked and deployed.
+- No Java servlet, DAO, filter, database script or configuration file was changed in this fix phase.
+
+Static checks
+
+- node --check passed for all six changed/added JavaScript files:
+  class-results.js, marks-model.js, marks-controller.js, student-portal.js, lecturer-portal.js, registrar-notifications.js.
+- HTML checker:
+  HTML files: 29
+  app.js versions: 6
+  Problems: 0
+- Checked problems included duplicate IDs, href="#", javascript:void, inert notification buttons, fake notification dots and missing local CSS/JS/image/XSLT references.
+- Grep confirmed no href="#", javascript:void, inert notification buttons or notification-dot elements remain in WebContent HTML.
+
+Deployment and hash check
+
+- Source: D:\ExamHubProject\ExamHub\WebContent
+- Tomcat staging: D:\ExamHubProject\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ExamHub
+- Copied 29 HTML files and 6 JavaScript files to Tomcat staging.
+- SHA-256 comparison: files=35, bad=0.
+
+Browser checks
+
+Lecturer (signed in through the real login form):
+- dashboard.html: live overview loaded, active nav dashboard.
+- notifications.html: live lecturer data loaded, 32 workflow rows, no console errors.
+- class-results.html: live class results loaded, 8 rows, live modules and averages, no console errors.
+- marks-entry.html: live marks sheet loaded, no console errors.
+- profile.html: session-only profile displayed, no console errors.
+- submission-history.html: live history loaded, no console errors.
+- All notification buttons/anchors resolved to notifications.html.
+
+Registrar:
+- dashboard.html: live academic records loaded, no console errors.
+- notifications.html: live registrar notices loaded, 32 rows, no console errors.
+- profile.html: session-only profile displayed.
+- settings.html: read-only account/session details displayed.
+- review.html: live review queue loaded.
+- xml-export.html: XML and XSLT loaded with XMLHttpRequest.
+- No fake links or inert notification buttons remained.
+
+Student:
+- my-modules.html: live data loaded, first row has 7 td cells.
+- notifications.html: live data loaded; no invented notifications.
+- results.html: live results loaded.
+- profile.html: session-only profile displayed.
+- No console errors and no failed/4xx requests were recorded on these pages.
+
+Across all checked browser pages:
+- Console errors: 0.
+- Failed or 4xx requests: 0.
+
+Marks draft test
+
+- Signed in as the lecturer and opened marks-entry.html.
+- First CA mark was 35 from the live API.
+- Changed it to 36 and confirmed the draft feedback: "Marks recalculated. Unsaved changes are kept in this browser until you save."
+- localStorage contained examhub.marks.draft.1.
+- Reloaded the page: the first CA mark was restored as 36.
+- Network check showed no POST to /api/lecturer/marks and no POST to /api/lecturer/submit during the edit/reload cycle.
+- The temporary localStorage draft key was cleared after verification.
+- No console errors were recorded.
+
+QUnit
+
+- /tests/qunit/qunit.html: 17 tests completed in 37 milliseconds, with 0 failed, 0 skipped and 0 todo.
+- 41 assertions of 41 passed.
+- No console errors or failed requests were recorded.
+
+Database state and discrepancy audit
+
+Final state measured during this fix phase:
+- users=11
+- students=9
+- enrollments=32
+- results=32
+- test_users=0
+- draft=0
+- submitted=0
+- approved=32
+- rejected=0
+- reviewed_at_set=0
+- submitted_at_set=0
+- Role counts: LECTURER=1, REGISTRAR=1, STUDENT=9.
+
+Explanation of the users/students count change:
+- The earlier final-regression evidence recorded users=10 and students=8, with temporary test accounts=0.
+- The extra account is a single STUDENT user with one linked student row, 0 enrollments and 0 results.
+- Its created_at value is 2026-11-26 07:45:34, which is after the final-regression evidence was written (07:36) and after the page-review findings were written (07:43).
+- No signup POST, user insert, student insert or delete was performed during this fix phase. No credential value was read, stored or recorded in this evidence.
+- Because the account was already present when this fix phase began and no user confirmation was given to remove it, it was left intact. No academic data was created, edited or deleted in this fix phase.
+
+Cleanup
+
+- Temporary authenticated-browser credential helper on port 8099 was stopped.
+- Temporary credential file was deleted.
+- No credential value is recorded in this file.
+
+Result
+
+- All seven problems from page-review-findings.txt are fixed.
+- Static checks, deployment hashes, browser checks, draft persistence test and QUnit suite passed.
+- The only unresolved database observation is the pre-existing extra STUDENT account noted above; it is unrelated to the seven UI fixes and was deliberately left unchanged.

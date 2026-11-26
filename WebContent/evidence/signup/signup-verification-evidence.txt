@@ -1,0 +1,80 @@
+ExamHub student sign-up verification evidence
+Date: 2026-11-25
+Application: http://localhost:8080/ExamHub/
+
+Scope
+- Public sign-up page linked from the login page.
+- Student-only account creation. No role value is accepted from the browser.
+- Database rows are created in one transaction in users and students.
+
+Files changed for this phase
+- src/main/java/com/examhub/dao/UserDao.java
+- src/main/java/com/examhub/web/SignupServlet.java
+- WebContent/WEB-INF/web.xml
+- WebContent/signup.html
+- WebContent/assets/js/signup.js
+- WebContent/login.html
+- WebContent/assets/js/login.js
+- WebContent/assets/css/auth.css
+
+Build and static checks
+- Java compilation succeeded against servlet-api.jar and the project MySQL driver.
+- node --check passed for signup.js and login.js.
+- Static page check passed: no fake links, duplicate IDs, missing local references or mojibake.
+- signup.html has no role input. SignupServlet does not read a role parameter.
+- UserDao inserts the role as the literal STUDENT.
+
+Deployment check
+- /ExamHub/signup.html loaded with title "Create Student Account - ExamHub".
+- GET /ExamHub/signup returned 302 and redirected to /ExamHub/signup.html, confirming the new servlet mapping is live.
+- The login page shows the "Create an account" link to signup.html.
+
+Browser checks
+
+1. Client-side validation
+- Submitting an empty sign-up form did not send a POST.
+- The page showed "Please correct the highlighted fields."
+- No console errors were recorded.
+
+2. Successful student account creation
+- A unique temporary student account was created through the real form.
+- The POST to /ExamHub/signup returned 302 and redirected to /ExamHub/login.html?created=1.
+- The login page showed "Student account created. You can sign in now."
+- The password used for this test was generated in the browser, held only in page session storage, and removed after verification. No credential value is recorded here.
+
+3. Duplicate handling
+- Submitting an existing username with a new registration number redirected to signup.html?code=username_taken and showed "That username is already in use."
+- Submitting a new username with an existing registration number redirected to signup.html?code=registration_taken and showed "That registration number is already registered."
+- Neither duplicate attempt created an extra database row.
+
+4. Server-side validation
+- A direct POST with short or missing values redirected to signup.html?code=invalid.
+- This confirms validation is repeated on the server and not only in the browser.
+
+5. Database transaction and role
+Before the successful sign-up:
+- users=10, students=8, enrollments=32, results=32, test accounts=0.
+After the successful sign-up:
+- users=11, students=9, enrollments=32, results=32, test accounts=1.
+- The new account had role=STUDENT and one linked student row.
+- The new student had 0 enrollments and 0 results. No marks, results or transcript rows were invented.
+
+6. New account login and student portal
+- The new account signed in successfully and was redirected to /ExamHub/student/dashboard.html.
+- The session identity came from the authenticated account. /ExamHub/api/student/results returned status 200 with studentId matching the new linked student row.
+- The dashboard showed 0 enrolled modules, 0 completed results, 0 passed modules and "No results are available yet."
+- /ExamHub/api/student/transcript returned status 200 with 0 rows.
+- No console errors and no failed, 4xx or 5xx requests were recorded during the student portal check.
+
+7. Regression tests
+- QUnit at /ExamHub/tests/qunit/qunit.html: 17 tests completed, 41 assertions, 0 failed, 0 skipped, 0 todo.
+- No console errors were recorded on the QUnit page.
+
+Cleanup
+- The temporary test account and its linked student row were deleted after verification.
+- Final database state: users=10, students=8, enrollments=32, results=32, test accounts=0.
+- The original database state was restored.
+
+Result
+- Student self-registration from the login page works.
+- Lecturer and registrar accounts remain controlled and cannot be created from the public form.

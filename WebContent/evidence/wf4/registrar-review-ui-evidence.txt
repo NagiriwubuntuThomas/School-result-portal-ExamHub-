@@ -1,0 +1,106 @@
+ExamHub WF4 Registrar Review UI Evidence
+Date: 2026-11-25
+
+Scope
+-----
+This evidence covers the registrar review page for lecturer-submitted results.
+The page loads the review queue from GET /ExamHub/api/registrar/review and sends
+approve/reject decisions to POST /ExamHub/api/registrar/decision.
+Decision payloads were captured with a browser fetch stub. No real decision
+request was sent during the controlled test.
+
+Files added or changed
+----------------------
+- WebContent/registrar/review.html
+- WebContent/assets/js/review.js
+- WebContent/assets/css/workflow.css
+- WebContent/lecturer/marks-entry.html (cache version only)
+- WebContent/registrar/dashboard.html (Review nav link)
+- WebContent/registrar/students.html (Review nav link)
+- WebContent/registrar/results.html (Review nav link)
+- WebContent/registrar/statistics.html (Review nav link)
+- WebContent/registrar/xml-export.html (Review nav link)
+- src/main/java/com/examhub/model/ResultInfo.java (resultId)
+- src/main/java/com/examhub/dao/AcademicDataDao.java (resultId in result query)
+- src/main/java/com/examhub/web/JsonModels.java (resultId in result JSON)
+
+Static and deployment checks
+----------------------------
+- javac completed with COMPILE_OK=true.
+- Backend classes were copied to the Tomcat staging web app.
+- node --check review.js completed with SYNTAX_OK=review.js.
+- review.html and the five existing registrar pages had no duplicate HTML IDs.
+- All local src/href references on those pages existed; missing references: none.
+- Every existing registrar page and the new review page contained the Review nav link.
+
+Live page checks with authenticated registrar
+---------------------------------------------
+- Fresh review page loaded with review.js?v=2 and workflow.css?v=2.
+- GET /ExamHub/api/registrar/review returned HTTP 200.
+- Initial restored state: APPROVED=32, SUBMITTED=0, DRAFT=0, REJECTED=0,
+  missing marks=0, total results=32.
+- Review queue showed 0 rows; Approve Selected and Reject Selected were disabled.
+- Sidebar link on registrar/results.html was href="review.html", label "Review".
+- No console errors were found on the fresh review page.
+
+Controlled review test
+----------------------
+Temporary state: one AWP401 result (result_id=1) was set from APPROVED to
+SUBMITTED so review actions could be tested safely. Its original fields were
+saved before the change.
+
+- The review API exposed resultId=1, workflowStatus=SUBMITTED,
+  submittedByUsername=Gracie, moduleCode=AWP401.
+- The page showed 1 submitted row with an enabled selection checkbox.
+- Before selection, both decision buttons were disabled.
+- Selecting the row once enabled both buttons and showed
+  "1 submitted result selected."
+
+Empty rejection guard:
+- With the row selected and an empty note, Reject Selected produced
+  "Give a reason before rejecting results."
+- No request was sent to /api/registrar/decision.
+
+Stubbed Approve check:
+- Payload captured:
+  {"decision":"APPROVE","resultIds":[1],"reviewNote":null}
+- The page showed the sending state, then reloaded the queue.
+- No real network request reached /api/registrar/decision.
+- The row stayed SUBMITTED because the stub did not change the database.
+
+Stubbed Reject check:
+- Note entered: "Controlled WF4 check: correction required."
+- Payload captured:
+  {"decision":"REJECT","resultIds":[1],"reviewNote":"Controlled WF4 check: correction required."}
+- The note was cleared after the stubbed success response.
+- No real network request reached /api/registrar/decision.
+- No console errors were found during the controlled checks.
+
+Database restore and final state
+--------------------------------
+- Restore command reported DATA_RESTORED=PASS and removed the saved state file.
+- Final review API returned HTTP 200 with results=32.
+- Status counts were APPROVED=32 only; no DRAFT, SUBMITTED, or REJECTED rows.
+- Summary was APPROVED=32, SUBMITTED=0, DRAFT=0, REJECTED=0, missingMarks=0.
+- Final review page showed 0 rows with both decision buttons disabled.
+- No academic marks were permanently changed by WF4.
+
+Regression checks
+-----------------
+- QUnit at /ExamHub/tests/qunit/qunit.html completed:
+  17 tests, 41 assertions, 0 failed. No console errors.
+- Fresh lecturer marks page loaded workflow.css?v=2 and marks-controller.js?v=5.
+- Lecturer results API returned HTTP 200.
+- Submit for Review button was present and disabled with the title
+  "All saved results are already approved." No console errors.
+
+Problems found and fixed
+------------------------
+- The selectAll change listener used this.dom instead of self.dom. This caused
+  a TypeError and left the decision buttons disabled. It was fixed and the
+  script cache version was bumped to review.js?v=2.
+- The PowerShell edit added a UTF-8 BOM to five registrar HTML files. The BOM
+  was removed and the files were saved as UTF-8 without BOM.
+- An earlier debug fetch used /api/registrar/review and returned 404 because it
+  omitted the /ExamHub context path. Final checks used the correct URL in fresh
+  tabs and found no console errors.

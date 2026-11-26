@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExamHub results management portal sign in">
+    <title>Sign In - ExamHub</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
+    <link rel="stylesheet" href="assets/css/auth.css?v=8">
+</head>
+<body>
+
+<div class="auth-page">
+
+    <!-- Left side: university branding -->
+    <aside class="auth-brand" aria-label="ExamHub information">
+        <div class="brand-logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5Z"/>
+                    <path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>
+                    <path d="M22 9.5V15"/>
+                </svg>
+            </span>
+            <span>
+                <span class="brand-name">ExamHub</span>
+                <span class="brand-tagline">Results Management Portal</span>
+            </span>
+        </div>
+
+        <div class="brand-content">
+            <p class="brand-eyebrow">Kigali Independent University · ULK</p>
+            <h2 class="brand-title">Academic results,<br>clear and secure.</h2>
+            <p class="brand-copy">
+                One trusted portal for students, lecturers and registrars to review results,
+                record marks and manage academic records.
+            </p>
+            <ul class="brand-features">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3 5 6v5c0 4.6 2.9 8.4 7 10 4.1-1.6 7-5.4 7-10V6l-7-3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    <span>Role-based access for every user</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                    </svg>
+                    <span>Marks, grades and transcripts in one place</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h9l5 5v13H6z"/>
+                        <path d="M14 3v6h6"/>
+                        <path d="M9 13h7M9 17h7"/>
+                    </svg>
+                    <span>Designed for desktop, tablet and mobile</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="brand-bottom">
+            School of Science and Technology · Academic year 2025/2026
+        </div>
+    </aside>
+
+    <!-- Right side: sign in form -->
+    <main class="auth-panel">
+        <section class="auth-card" aria-labelledby="loginHeading">
+
+            <div class="mobile-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5Z"/>
+                    <path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>
+                    <path d="M22 9.5V15"/>
+                </svg>
+                <span>ExamHub</span>
+            </div>
+
+            <header class="card-heading">
+                <h1 id="loginHeading">Welcome Back</h1>
+                <p>Sign in to access your academic portal.</p>
+            </header>
+
+            <div id="formAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+            <!-- Credentials are sent only to LoginServlet over the application's own origin. -->
+            <form id="loginForm" action="login" method="post" novalidate
+                  aria-labelledby="loginHeading">
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <div class="input-wrap">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21a8 8 0 0 1 16 0"/>
+                        </svg>
+                        <input type="text" id="username" name="username"
+                               autocomplete="username" spellcheck="false" autofocus
+                               placeholder="Enter your username"
+                               aria-describedby="usernameError" required>
+                    </div>
+                    <span class="error-text" id="usernameError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="5" y="10" width="14" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                        </svg>
+                        <input type="password" id="password" name="password"
+                               autocomplete="current-password" spellcheck="false"
+                               placeholder="Enter your password"
+                               aria-describedby="passwordError" required>
+                        <button type="button" class="toggle-password" id="togglePassword"
+                                aria-label="Show password" aria-pressed="false">
+                            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg id="eyeOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true" hidden>
+                                <path d="M3 3l18 18"/>
+                                <path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3 3.5"/>
+                                <path d="M6.3 6.7A17 17 0 0 0 2 12s3.6 6 10 6a10.7 10.7 0 0 0 4-.8"/>
+                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="error-text" id="passwordError"></span>
+                </div>
+
+                <button type="submit" class="btn-primary" id="signInButton" aria-busy="false">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span class="button-label" id="buttonLabel">Sign In</span>
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                New student?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+            <p class="auth-switch">
+                New lecturer?
+                <a href="lecturer-signup.html">Request an account</a>
+            </p>
+
+            <p class="auth-footer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                Your role and access are determined from your registered account.
+            </p>
+
+        </section>
+    </main>
+</div>
+
+<footer class="site-footer">
+    © 2026 Kigali Independent University (ULK) · School of Science and Technology
+</footer>
+
+<script src="assets/js/login.js?v=4"></script>
+</body>
+</html>

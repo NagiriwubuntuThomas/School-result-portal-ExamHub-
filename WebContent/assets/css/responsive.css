@@ -1,0 +1,227 @@
+/* ExamHub responsive rules. Loaded after dashboard.css. */
+
+@media (max-width: 1180px) {
+    .stats-grid,
+    .results-cards,
+    .admin-grid,
+    .module-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-column-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .mobile-menu-button {
+        display: grid;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        box-shadow: 12px 0 32px rgba(16, 27, 63, 0.22);
+        transition: transform var(--transition-medium);
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: block;
+        background: rgba(16, 27, 63, 0.45);
+    }
+
+    body.sidebar-collapsed .sidebar {
+        flex-basis: var(--sidebar-width);
+        width: var(--sidebar-width);
+    }
+
+    body.sidebar-collapsed .nav-label,
+    body.sidebar-collapsed .nav-group-title,
+    body.sidebar-collapsed .sidebar-logo strong,
+    body.sidebar-collapsed .sidebar-logo small {
+        display: block;
+    }
+
+    body.sidebar-collapsed .sidebar-logo,
+    body.sidebar-collapsed .nav-link {
+        justify-content: flex-start;
+    }
+
+    .topbar {
+        padding: 0 var(--space-4);
+    }
+
+    .content {
+        padding: 22px 18px 34px;
+    }
+
+    .marks-toolbar,
+    .marks-toolbar label,
+    .add-row-field,
+    .add-row-field select {
+        width: 100%;
+    }
+
+    .module-select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .results-filters label,
+    .filter-input,
+    .filter-select,
+    .form-control,
+    .xml-toolbar select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .student-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-meta {
+        margin-left: 0;
+    }
+
+    .profile-name,
+    .profile-role,
+    .preview-badge {
+        display: none;
+    }
+
+    .xml-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .xml-full {
+        grid-column: auto;
+    }
+
+    .stat-card:hover,
+    .admin-card:hover {
+        transform: none;
+    }
+
+    .panel:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .chart-wrap {
+        height: 230px;
+    }
+}
+
+@media (max-width: 640px) {
+    .content {
+        padding: 18px var(--space-3) 28px;
+    }
+
+    .topbar {
+        padding: 0 var(--space-3);
+    }
+
+    .topbar-title {
+        font-size: 0.95rem;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .page-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-head h1 {
+        font-size: 1.45rem;
+    }
+
+    .stats-grid,
+    .results-cards,
+    .charts-grid,
+    .admin-grid,
+    .module-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: var(--space-4);
+    }
+
+    .panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stat-card,
+    .student-banner {
+        padding: var(--space-4);
+    }
+
+    .stat-value {
+        font-size: 1.6rem;
+    }
+
+    .data-table {
+        min-width: 640px;
+    }
+
+    .marks-table {
+        min-width: 980px;
+    }
+
+    .chart-wrap {
+        height: 220px;
+    }
+
+    .student-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+    }
+
+    .marks-footer {
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+
+    .marks-footer .btn {
+        flex: 1 1 auto;
+    }
+
+    .save-state {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .table-actions,
+    .row-actions {
+        flex-wrap: wrap;
+    }
+
+    .preview-note {
+        font-size: 0.78rem;
+    }
+
+    .activity-item {
+        padding-left: 10px;
+    }
+}

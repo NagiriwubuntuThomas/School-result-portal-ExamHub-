@@ -1,0 +1,180 @@
+EXAMHUB PHASE 5 LECTURER PORTAL EVIDENCE
+========================================
+
+Date: 2026-11-25
+Application base: http://localhost:8080/ExamHub
+Tomcat: running with the existing Eclipse WTP CATALINA_BASE; port 8080 listening.
+
+Files changed
+-------------
+- WebContent/lecturer/dashboard.html
+- WebContent/lecturer/class-results.html
+- WebContent/lecturer/marks-entry.html
+- WebContent/evidence/phase5/lecturer-portal-evidence.txt
+
+Lecturer portal improvements
+----------------------------
+- Added a page meta description to each lecturer page.
+- Added the university context badge "Kigali Independent University · ULK" to each
+  page head, matching the Phase 4 student portal pattern.
+- Wrapped the topbar profile name and role in the existing profile-copy component so
+  the live session profile API updates stay grouped and aligned.
+- Added aria-labelledby to the main panels on each page, with matching heading IDs.
+- Added scope="col" to the table headers on lecturer dashboard.html.
+- Added semantic icons to the four class summary cards on class-results.html using
+  the existing stat-top/stat-icon components.
+- Added an aria-label to the selected module details grid and the class marks table
+  on marks-entry.html.
+- Kept all existing dashboard cards, module tables, chart canvases, empty states,
+  filters, summary cards, results table, marks toolbar, add-row form, save-state
+  indicator, Cancel Changes and Save All Marks controls intact.
+- No new button, fake action or nonfunctional interaction was added.
+
+Preserved behaviour and contracts
+---------------------------------
+- Body data-page values remain dashboard, class-results and marks.
+- Body data-title values remain Lecturer Dashboard, Class Results and Marks Entry Sheet.
+- Body data-api-url remains /ExamHub/api/lecturer/results on all three pages.
+- data-save-url remains /ExamHub/api/lecturer/marks on marks-entry.html only.
+- Grade labels remain FIRST_CLASS, MIDDLE_CLASS, LOWER_CLASS and FAILED on all three pages.
+- Numeric grading attributes remain unchanged:
+  - dashboard.html: no numeric grading attributes before or after this phase; only
+    the four grade labels are present, as in the original page.
+  - class-results.html: pass mark 50, CA max 40, exam max 60, grade boundaries
+    80/60/50.
+  - marks-entry.html: pass mark 50, CA max 40, exam max 60, grade boundaries
+    80/60/50.
+- Required IDs used by app.js, lecturer-dashboard.js, class-results.js, marks-view.js
+  and marks-controller.js remain present.
+- Script sources and versions remain unchanged:
+  - dashboard.html: app.js?v=5, chart.umd.min.js, lecturer-dashboard.js?v=3
+  - class-results.html: app.js?v=5, marks-model.js, chart.umd.min.js, class-results.js
+  - marks-entry.html: app.js?v=5, marks-model.js?v=3, marks-view.js,
+    marks-controller.js?v=3
+- No external stylesheet, script, font or link was added.
+- No student ID attribute, hidden field, query parameter or URL identity was added.
+- Shared CSS was not changed. dashboard.css source hash still matches the deployed
+  Phase 2 asset.
+- No backend, database, endpoint, grading, save, transaction or authentication logic
+  was changed.
+
+Static checks
+-------------
+- Required IDs: none missing on any of the three pages.
+- aria-labelledby targets: none missing on any of the three pages.
+- External links: 0 on each page.
+- data-student-id attribute: absent on each page.
+- Profile-copy wrapper: present on each page.
+- University badge: present on each page.
+- Meta description: present on each page.
+- Header counts with scope="col":
+  - dashboard.html: 12
+  - class-results.html: 9
+  - marks-entry.html: 9
+- Script checks: all expected script sources and versions are present.
+- DASHBOARD_CSS_UNCHANGED=True.
+
+Browser checks
+--------------
+Checked with local file previews because unauthenticated HTTP requests correctly
+redirect to the login page.
+
+- Titles:
+  - "Lecturer Dashboard - ExamHub"
+  - "Class Results - ExamHub"
+  - "Marks Entry Sheet - ExamHub"
+- Topbar titles come from data-title and match each page.
+- Active navigation by data-nav:
+  - dashboard.html: dashboard
+  - class-results.html: class-results
+  - marks-entry.html: marks
+- Required IDs from the lecturer scripts: present.
+- aria-labelledby targets: present.
+- University badge text: "Kigali Independent University · ULK" on all pages.
+- Meta descriptions are read correctly from the document head.
+- Namespace checks:
+  - dashboard.html: window.ExamHubLecturerDashboard is an object and init is a function.
+  - class-results.html: window.ExamHubClassResults is an object with ClassResultsPage,
+    readClassResultsConfig and buildPreviewRows.
+  - marks-entry.html: window.ExamHubMarks is an object with MarksController,
+    MarksModel and MarksView functions.
+- Local Chart.js loaded as a function on dashboard.html and class-results.html.
+  marks-entry.html does not include Chart.js, as before this phase.
+- Console messages were only two "net::ERR_BLOCKED_BY_CLIENT" resource messages on
+  each file preview. These are expected because file:// cannot call /ExamHub/api/profile
+  or the lecturer APIs without an authenticated HTTP session. No JavaScript syntax
+  errors were reported.
+- Feedback messages correctly show the API fetch failure fallback in file preview:
+  - dashboard: "Could not load teaching overview: Failed to fetch."
+  - class results: "Could not load class results: Failed to fetch"
+  - marks entry: "Could not load marks: Failed to fetch."
+
+Shell interaction checks
+------------------------
+A real mouse click attempt returned a browser UnknownVizError, so the same app.js
+handlers were checked with programmatic .click() calls. All three pages produced the
+same expected states:
+
+- Initial: sidebar-collapsed=false, aria-pressed=false, profile menu closed,
+  aria-expanded=false, sidebar-open=false.
+- Sidebar toggle click: sidebar-collapsed=true and aria-pressed=true.
+- Sidebar toggle again: sidebar-collapsed=false and aria-pressed=false.
+- Profile trigger click: profileMenu.open=true and aria-expanded=true.
+- Profile trigger again: profileMenu.open=false and aria-expanded=false.
+- Mobile menu click: sidebar-open=true and aria-expanded=true.
+- Mobile overlay click: sidebar-open=false and aria-expanded=false.
+
+HTTP checks
+-----------
+- /login.html: 200
+- /assets/css/style.css?v=5: 200
+- /assets/css/dashboard.css?v=5: 200
+- /assets/css/responsive.css?v=5: 200
+- /assets/js/app.js?v=5: 200
+- /assets/js/lecturer-dashboard.js?v=3: 200
+- /assets/js/class-results.js: 200
+- /assets/js/marks-model.js?v=3: 200
+- /assets/js/marks-view.js: 200
+- /assets/js/marks-controller.js?v=3: 200
+- /assets/vendor/chart.umd.min.js: 200
+
+Unauthenticated lecturer pages still redirect as expected:
+- /lecturer/dashboard.html: 302
+- /lecturer/class-results.html: 302
+- /lecturer/marks-entry.html: 302
+
+Deployment checks
+-----------------
+All three changed source files were copied to the active Tomcat staging deployment
+and verified with SHA-256 hashes.
+
+- lecturer/dashboard.html
+  Source:     5B9684BC97FC78777B208E9C7417F2A857A7545374A961F8D97027A008A90FB8
+  Deployed:   5B9684BC97FC78777B208E9C7417F2A857A7545374A961F8D97027A008A90FB8
+  Match:      true
+
+- lecturer/class-results.html
+  Source:     54998A39F56056E8802E1CEEE06DC1ECD2CC318AA054ED4C81FFBAEF24157CA9
+  Deployed:   54998A39F56056E8802E1CEEE06DC1ECD2CC318AA054ED4C81FFBAEF24157CA9
+  Match:      true
+
+- lecturer/marks-entry.html
+  Source:     0D922E2507DFDACEFDF26525DACF917F524DFB9CCDCCA4BE20A1E8B1DCAFE03D
+  Deployed:   0D922E2507DFDACEFDF26525DACF917F524DFB9CCDCCA4BE20A1E8B1DCAFE03D
+  Match:      true
+
+- Files published: 3.
+- All hashes match: true.
+
+Checks not performed
+--------------------
+- Authenticated lecturer-page rendering with real modules, students and results was
+  not performed because no credentials or valid session were used.
+- Real marks entry, add-row, edit, delete, cancel or save-to-MySQL actions were not
+  performed.
+- Real chart rendering with server data was not performed.
+- QUnit was not rerun because this phase changed only lecturer HTML markup.
+- A real mouse-click browser interaction was not used after the UnknownVizError;
+  programmatic clicks were used instead.
+
+No database records or schema were changed in this phase.

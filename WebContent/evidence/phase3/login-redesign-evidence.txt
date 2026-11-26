@@ -1,0 +1,137 @@
+EXAMHUB PHASE 3 LOGIN REDESIGN EVIDENCE
+=======================================
+
+Date: 2026-11-25
+Application base: http://localhost:8080/ExamHub
+Tomcat: started with the existing Eclipse WTP CATALINA_BASE; port 8080 listening.
+
+Files changed
+-------------
+- WebContent/login.html
+- WebContent/assets/css/auth.css
+- WebContent/assets/js/login.js
+
+Login page improvements
+-----------------------
+- Added a stronger ULK identity block with university name, school and academic year.
+- Rebuilt the branding panel as a split-screen layout with three distinct feature icons.
+- Added an accessible eyebrow, clearer heading, supporting copy and labelled form fields.
+- Added autofocus, spellcheck="false", explicit autocomplete values and aria-describedby.
+- Added SVG field icons and a lock icon in the footer note.
+- Added accessible password toggle state using aria-pressed and aria-label.
+- Added aria-busy to the submit button during form submission.
+- Added focus to the first invalid field after failed client-side validation.
+- Added success and error alert styling, focus-within label styling and disabled input styling.
+- Hid the duplicate small logo on mobile where the branding panel is not shown.
+
+Preserved behaviour and contracts
+---------------------------------
+- Form action remains action="login" with method="post".
+- Field names remain username and password.
+- Required IDs remain: formAlert, loginForm, username, usernameError, password,
+  passwordError, togglePassword, eyeIcon, eyeOffIcon, signInButton, buttonLabel,
+  and loginHeading.
+- Authentication still goes through LoginServlet on the server.
+- form.submit(); remains the submission path.
+- No student ID is placed in the URL, hidden field or query string.
+- No external stylesheet, script or font link was added.
+- No backend, database, grading, endpoint or authentication logic was changed.
+
+Problem found and fixed
+-----------------------
+- Initial browser testing showed that setting the hidden property on the two SVG
+  icons did not reliably change their hidden attributes. The eye-off icon stayed
+  hidden when the password was shown.
+- login.js now uses setAttribute("hidden", "") and removeAttribute("hidden")
+  explicitly. The fix was re-tested in the browser and both icon states now switch
+  correctly.
+
+Static checks
+-------------
+- Missing required IDs: none.
+- Form contract preserved: true.
+- No external links: true.
+- auth.css brace balance: 68/68.
+- Success alert style present: true.
+- SVG hidden-attribute fix present: true.
+- form.submit(); unchanged: true.
+- Served versions: auth.css?v=6 and login.js?v=2.
+
+Browser checks
+--------------
+Checked with tools.browser.preview on the local file because the in-app browser
+could not reach the Tomcat HTTP URL.
+
+- Console errors: 0.
+- Autofocus: username field active on load.
+- Initial password type: password.
+- Initial icons: eye visible, eye-off hidden.
+- Empty submit: username and password both show required messages, both inputs get
+  aria-invalid="true", alert shows "Please correct the highlighted fields.", and
+  focus returns to username.
+- Show password click: input type becomes text, aria-pressed becomes true,
+  aria-label becomes "Hide password", eye icon hides and eye-off icon appears,
+  focus moves to password.
+- Hide password click: input type returns to password, aria-pressed returns to false,
+  aria-label returns to "Show password", eye icon reappears and eye-off icon hides.
+- Error alert computed style: rgb(153, 27, 27) text, rgb(254, 242, 242) background,
+  rgb(254, 202, 202) border.
+- Success alert computed style: rgb(22, 101, 52) text, rgb(220, 252, 231) background,
+  rgb(187, 247, 208) border.
+- No real credentials were submitted.
+
+Deployment checks
+-----------------
+All three changed source files were copied to the active Tomcat staging deployment
+and verified with SHA-256 hashes.
+
+- login.html
+  Source:     90D8C776F850355874EE357CF82B122EDC45A69196071844789003E2BD2C8699
+  Deployed:   90D8C776F850355874EE357CF82B122EDC45A69196071844789003E2BD2C8699
+  Match:      true
+
+- assets/css/auth.css
+  Source:     C124E8176CAA5A278D9AB7C4581A4A811B083560BD8BD32F769C82BC42ECCD37
+  Deployed:   C124E8176CAA5A278D9AB7C4581A4A811B083560BD8BD32F769C82BC42ECCD37
+  Match:      true
+
+- assets/js/login.js
+  Source:     C8AE3B40C34A2648037ECE63C2E8C7949B244CED960EF96D501C242357153E0C
+  Deployed:   C8AE3B40C34A2648037ECE63C2E8C7949B244CED960EF96D501C242357153E0C
+  Match:      true
+
+- Files published: 3.
+- All hashes match: true.
+
+HTTP checks
+-----------
+- /login.html: 200
+- /assets/css/auth.css?v=6: 200
+- /assets/js/login.js?v=2: 200
+- /assets/css/style.css?v=5: 200
+
+Served-content checks
+---------------------
+- Served login.html references auth.css?v=6: true.
+- Served login.html references login.js?v=2: true.
+- Served login.html keeps the form contract: true.
+- Served auth.css contains .form-alert.success: true.
+- Served login.js contains the SVG hidden-attribute fix: true.
+- Served login.js keeps form.submit();: true.
+
+Unauthenticated role pages still redirect as expected
+-----------------------------------------------------
+- /student/dashboard.html: 302
+- /lecturer/dashboard.html: 302
+- /registrar/dashboard.html: 302
+
+Checks not performed
+--------------------
+- In-app browser HTTP loading was attempted again for localhost, 127.0.0.1 and
+  192.168.1.76, but each returned 502 Bad Gateway from the browser's own network.
+  Local shell HTTP checks against Tomcat succeeded.
+- Authenticated role-page rendering was not performed.
+- Real login submission was not performed because no credentials were used.
+- QUnit was not rerun because this phase only changed the login page assets.
+
+No database records or schema were changed in this phase.

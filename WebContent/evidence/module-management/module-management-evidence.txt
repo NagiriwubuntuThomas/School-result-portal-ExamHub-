@@ -1,0 +1,85 @@
+ExamHub registrar module management phase - verification evidence
+Date: 2026-11-26
+
+Scope
+- Added a real registrar Modules page backed by a live registrar API.
+- The registrar can create, edit and delete modules from that page.
+- Delete is blocked when a module has enrolments, so student results cannot be orphaned.
+- No framework, UI kit or new client-side library was added.
+
+Files changed or added
+
+Java:
+- src/main/java/com/examhub/model/ManagedModuleInfo.java (new)
+- src/main/java/com/examhub/model/LecturerOptionInfo.java (new)
+- src/main/java/com/examhub/web/ModuleManagementServlet.java (new)
+- src/main/java/com/examhub/dao/AcademicDataDao.java
+- src/main/java/com/examhub/web/JsonRequestBody.java
+- src/main/java/com/examhub/web/JsonModels.java
+- WebContent/WEB-INF/web.xml
+
+Pages, scripts and styles:
+- WebContent/registrar/modules.html (new)
+- WebContent/assets/js/module-management.js (new)
+- WebContent/assets/css/dashboard.css
+- Navigation link added to all 10 existing registrar HTML pages.
+- dashboard.css cache version bumped from v=5 to v=6 on 27 HTML pages.
+
+API design
+- GET /ExamHub/api/registrar/modules returns modules, lecturer options and summary counts.
+- POST /ExamHub/api/registrar/modules accepts action CREATE, UPDATE or DELETE.
+- Registrar role is checked in ApiServlet and again in ModuleManagementServlet.
+- Anonymous requests receive 401. Wrong-role requests receive 403.
+- Module code is trimmed, upper-cased and limited to 2-20 letters, numbers, hyphens or underscores.
+- Module name is required and limited to 100 characters.
+- Credits must be a whole number from 1 to 12.
+- lecturerId must match an existing user with role LECTURER.
+- Duplicate module codes return 409 MODULE_CODE_TAKEN.
+- Deleting an enrolled module returns 409 MODULE_HAS_ENROLLMENTS.
+
+Static checks
+- javac: 55 class files compiled with Tomcat 9 servlet-api.jar and the project MySQL driver. COMPILE_OK=true.
+- node --check module-management.js: OK.
+- HTML checker: 32 HTML files, problems=0.
+  Checked duplicate IDs, href="#", javascript:void, mojibake, local CSS/JS references,
+  app.js version 6, dashboard.css version 6, exactly one Modules nav link on each registrar page,
+  required new page IDs, module-management.js?v=1 and the live API URL.
+- web.xml parsed as well-formed XML. The new servlet declaration and mapping are present.
+
+Deployment
+- Source root: D:\ExamHubProject\ExamHub\WebContent
+- Tomcat staging root: D:\ExamHubProject\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ExamHub
+- Compiled classes, web.xml, all HTML files and the changed CSS/JS files were copied to staging.
+- SHA-256 comparison: files=94, bad=0.
+
+Live API checks
+Temporary registrar and student accounts were created only for these checks and removed afterwards.
+No credential value, password hash or session token is recorded in this file.
+
+- Anonymous GET /api/registrar/modules: 401, expected 401.
+- Registrar login: 302 to the registrar dashboard.
+- Registrar GET /api/registrar/modules: 200, response contains modules and lecturers.
+- CREATE module: 200, "Module created."
+- Duplicate CREATE: 409, MODULE_CODE_TAKEN.
+- UPDATE module: 200, "Module updated."
+- DELETE enrolled module AWP401: 409, MODULE_HAS_ENROLLMENTS.
+- DELETE temporary empty module: 200, "Module deleted."
+- Invalid action: 400, INVALID_ACTION.
+- Student GET /api/registrar/modules: 403, expected 403.
+- Temporary users, temporary student row and temporary module were cleaned.
+- Final module count remained 4 and final user count remained 11.
+
+Browser checks
+- Anonymous /registrar/modules.html: redirected to /login.html with no console errors.
+- QUnit at /tests/qunit/qunit.html: 17 tests completed, 41 assertions, 0 failed, 0 skipped, 0 todo. No console errors.
+
+Problems found
+- The existing modules all have enrolments, so none can be deleted. This is the intended safety rule.
+- modules.lecturer_id requires a real LECTURER user. If no lecturer accounts exist, the registrar cannot assign a module.
+  The current database has Gracie as a LECTURER, so module creation works.
+- The earlier lecturer approval tables (lecturers and lecturer_requests) are still missing because the migration has
+  not been run with a MySQL admin account. That issue is unrelated to module management but remains open.
+
+Result
+- Registrar module management is implemented, compiled, deployed and verified through live APIs.
+- The page, APIs, role checks, duplicate rules, credit rules, lecturer assignment rules and safe-delete rule all passed.

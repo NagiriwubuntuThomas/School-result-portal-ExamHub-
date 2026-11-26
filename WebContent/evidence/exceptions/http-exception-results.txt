@@ -1,0 +1,39 @@
+EXAMHUB CUSTOM EXCEPTION HTTP EVIDENCE
+======================================
+
+Date: 2026-11-25
+Tomcat PID: 17788
+Endpoint: POST http://localhost:8080/ExamHub/api/lecturer/marks
+Session: lecturer Gracie, authenticated through /ExamHub/login
+Content-Type: application/json
+
+Negative mark test
+------------------
+Status: 400
+Body: {"error":"NEGATIVE_VALUE","message":"CA mark cannot be negative. Enter zero or a positive value."}
+
+Out-of-range mark test
+----------------------
+Status: 400
+Body: {"error":"VALUE_OUT_OF_RANGE","message":"CA mark must be between 0 and 40."}
+
+Duplicate student row test
+--------------------------
+Status: 400
+Body: {"error":"DUPLICATE_ENTRY","message":"row 2 repeats student 6. Remove the duplicate and try again."}
+
+StudentNotFoundException evidence
+----------------------------------
+See custom-exception-results.txt.
+The class carries code STUDENT_NOT_FOUND and HTTP 404.
+It is used by StudentResultsServlet and StudentTranscriptServlet when a session
+refers to a student record that does not exist. It was not triggered against
+live data because no database record was changed or removed.
+
+Regression checks
+-----------------
+GET /ExamHub/api/lecturer/results: 200
+GET /ExamHub/api/student/results: 200, no error field
+GET /ExamHub/api/student/transcript: 200, no error field
+Lecturer results response hash before and after the failed save tests: identical.
+No marks or other database records were changed.

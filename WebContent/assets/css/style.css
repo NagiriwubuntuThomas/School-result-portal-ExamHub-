@@ -1,0 +1,179 @@
+/* ExamHub shared design tokens and base styles.
+   Loaded by every page before the page-specific stylesheets. */
+
+:root {
+    /* Brand palette */
+    --navy-900: #101B3F;
+    --navy-800: #172554;
+    --blue-700: #1D4ED8;
+    --blue-600: #2563EB;
+    --blue-500: #3B82F6;
+    --blue-100: #DBEAFE;
+    --blue-50: #EFF6FF;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --canvas: #F4F6FA;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    /* Legacy token names kept for compatibility with existing stylesheets */
+    --primary-navy: var(--navy-900);
+    --secondary-navy: var(--navy-800);
+    --royal-blue: var(--blue-600);
+    --light-background: var(--canvas);
+    --white: var(--surface);
+    --main-text: var(--text);
+    --secondary-text: var(--text-muted);
+    --success-green: var(--success);
+    --warning-orange: var(--warning);
+    --error-red: var(--danger);
+    --border-color: var(--border);
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Spacing scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 40px;
+
+    /* Shape and elevation */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-pill: 999px;
+    --border-radius: var(--radius-lg);
+    --shadow-sm: 0 2px 8px rgba(16, 27, 63, 0.06);
+    --shadow-md: 0 12px 32px rgba(16, 27, 63, 0.08);
+    --shadow-lg: 0 18px 42px rgba(16, 27, 63, 0.14);
+    --card-shadow: var(--shadow-md);
+    --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+
+    /* Motion and layout */
+    --transition-fast: 150ms ease;
+    --transition-medium: 200ms ease;
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 76px;
+    --topbar-height: 72px;
+    --content-max: 1440px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    color: var(--navy-900);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--blue-600);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+::selection {
+    color: var(--navy-900);
+    background: var(--blue-100);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

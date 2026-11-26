@@ -1,0 +1,4 @@
+EXAMHUB_XSD_VALIDATION_REPORT
+SCHEMA=results.xsd
+VALID_XML_ACCEPTED=results-export.xml
+INVALID_XML_REJECTED=invalid-results.xml | line=22 | column=49 | reason=cvc-maxInclusive-valid: Value '99.00' is not facet-valid with respect to maxInclusive '40.0' for type 'caMarkType'.

@@ -1,0 +1,96 @@
+ExamHub Workflow WF2 Evidence - Backend and API
+Date: 2026-11-25
+Status: Complete
+
+New source files
+- src/main/java/com/examhub/exception/WorkflowException.java
+- src/main/java/com/examhub/model/MissingMarkInfo.java
+- src/main/java/com/examhub/model/SubmitSummary.java
+- src/main/java/com/examhub/dao/ResultsWorkflowDao.java
+- src/main/java/com/examhub/web/JsonRequestBody.java
+- src/main/java/com/examhub/web/LecturerSubmitServlet.java
+- src/main/java/com/examhub/web/RegistrarReviewServlet.java
+- src/main/java/com/examhub/web/RegistrarDecisionServlet.java
+
+Changed source files
+- src/main/java/com/examhub/model/ResultInfo.java
+- src/main/java/com/examhub/dao/AcademicDataDao.java
+- src/main/java/com/examhub/dao/MarksSaveDao.java
+- src/main/java/com/examhub/web/JsonModels.java
+- src/main/java/com/examhub/web/StudentResultsServlet.java
+- src/main/java/com/examhub/web/StudentTranscriptServlet.java
+- src/main/java/com/examhub/web/XmlExportServlet.java
+- src/main/java/com/examhub/util/XmlExportWriter.java
+- WebContent/WEB-INF/web.xml
+
+Deployment files changed
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/WEB-INF/classes
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/WEB-INF/web.xml
+
+No HTML, CSS or browser JavaScript files were changed in WF2.
+
+Workflow endpoints added
+- POST /api/lecturer/submit
+  Submit all draft or rejected results for one module owned by the session lecturer.
+- GET /api/registrar/review
+  Return students, modules, results, missing marks and workflow counts for review.
+- POST /api/registrar/decision
+  Approve or reject one or more submitted results using the session registrar id.
+
+Other backend changes
+- Student results and transcript APIs now return APPROVED results only.
+- Registrar XML export now loads APPROVED results only.
+- XmlExportWriter also skips any result that is not APPROVED.
+- Saving changed marks resets that result to DRAFT and clears review fields.
+- Saving unchanged marks does not revoke an existing approval.
+- Result JSON now includes workflowStatus, submittedAt, submittedBy,
+  submittedByUsername, reviewedAt, reviewedBy, reviewedByUsername and reviewNote.
+
+Verification performed
+- Java compilation: COMPILE_OK=true.
+- web.xml XML load: WEB_XML_OK=true.
+- Unauthenticated HTTP checks on localhost:8080:
+  /api/lecturer/submit -> 401
+  /api/registrar/review -> 401
+  /api/registrar/decision -> 401
+- Direct backend checks through the application database configuration:
+  APPROVED_RESULTS=32
+  STUDENT_APPROVED_RESULTS=4
+  MISSING_MARK_ROWS=0
+  WORKFLOW_FIELDS=APPROVED|null|null|null|null
+  XML_MODULE_ELEMENTS=32
+  XML_ONLY_APPROVED=true
+  SUBMIT_GUARD=NO_RESULTS_TO_SUBMIT=PASS
+  OWNERSHIP_GUARD=MODULE_NOT_ALLOWED=PASS
+  MISSING_RESULT_GUARD=RESULT_NOT_FOUND=PASS
+  STATE_GUARD=INVALID_WORKFLOW_STATE=PASS
+  DATA_UNCHANGED=true
+- Controlled state transition on one existing approved result:
+  DRAFT_SET=PASS
+  SUBMITTED_ROWS=1
+  SUBMITTED_STATE=SUBMITTED=PASS
+  REVIEWED_ROWS=1
+  APPROVED_STATE=APPROVED=PASS
+  DATA_RESTORED=true
+- Final database check:
+  APPROVED=32
+  results=32
+
+Problems found and resolved
+- The first decision contract used APPROVE while the database status is APPROVED.
+  RegistrarDecisionServlet was fixed to accept APPROVE/REJECT and store APPROVED/REJECTED.
+- The application database user still cannot run DDL. This belongs to WF1 and was already
+  applied manually.
+
+Limitations
+- No authenticated browser or HTTP role test was performed because no login credentials
+  or prepared session were used.
+- No workflow buttons or pages were added in WF2. Lecturer and registrar UI wiring is
+  planned for WF3 and WF4.
+- No academic marks were invented or permanently changed during testing. The one
+  transition test restored the original workflow fields exactly.
+- Git remains unavailable on PATH and the workspace is not a Git repository, so no
+  commit was created.
+
+Final WF2 state
+Backend workflow and approval-only access are implemented and compiled. WF2 is complete.

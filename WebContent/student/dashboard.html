@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExamHub student dashboard for current academic results">
+    <title>Student Dashboard - ExamHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=5">
+    <link rel="stylesheet" href="../assets/css/dashboard.css?v=6">
+    <link rel="stylesheet" href="../assets/css/responsive.css?v=5">
+</head>
+<!--
+    Backend stage: the servlet identifies the student from the authenticated
+    session. No student id is sent by this page.
+-->
+<body data-page="student-dashboard" data-title="Student Dashboard"
+      data-api-url="/ExamHub/api/student/results"
+      data-pass-mark="50"
+      data-ca-max="40"
+      data-exam-max="60"
+      data-grade-first-min="80"
+      data-grade-middle-min="60"
+      data-grade-lower-min="50"
+      data-grade-first-label="FIRST_CLASS"
+      data-grade-middle-label="MIDDLE_CLASS"
+      data-grade-lower-label="LOWER_CLASS"
+      data-grade-failed-label="FAILED">
+
+<div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+<div class="app-shell">
+
+    <!-- Student sidebar -->
+    <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5Z"/>
+                    <path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>
+                    <path d="M22 9.5V15"/>
+                </svg>
+            </span>
+            <span>
+                <strong>ExamHub</strong>
+                <small>RESULTS PORTAL</small>
+            </span>
+        </div>
+
+        <nav class="nav-group" aria-label="Student Portal">
+            <div class="nav-group-title">Student Portal</div>
+
+            <a class="nav-link" data-nav="student-dashboard" href="dashboard.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span class="nav-label">Dashboard</span>
+            </a>
+
+            <a class="nav-link" data-nav="student-modules" href="my-modules.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2Z"/>
+                    <path d="M8 7h7M8 11h7"/>
+                </svg>
+                <span class="nav-label">My Modules</span>
+            </a>
+
+            <a class="nav-link" data-nav="student-results" href="results.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2Z"/>
+                    <path d="M8 7h7M8 11h7"/>
+                </svg>
+                <span class="nav-label">My Results</span>
+            </a>
+
+            <a class="nav-link" data-nav="student-transcript" href="transcript.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 13h8M8 17h6"/>
+                </svg>
+                <span class="nav-label">My Transcript</span>
+            </a>
+
+            <a class="nav-link" data-nav="student-notifications" href="notifications.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="nav-label">Notifications</span>
+            </a>
+
+            <a class="nav-link" data-nav="student-profile" href="profile.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <span class="nav-label">My Profile</span>
+            </a>
+
+            <a class="nav-link" data-nav="logout" href="/ExamHub/logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M21 19V5a2 2 0 0 0-2-2h-6"/>
+                </svg>
+                <span class="nav-label">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="nav-group-title">Session</div>
+            <div data-session-role style="padding: 0 12px; font-size: 0.78rem; color: #94A3B8;">
+                Student access · ULK
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-area">
+
+        <header class="topbar">
+            <button type="button" class="icon-button mobile-menu-button" id="mobileMenuButton"
+                    aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+
+            <button type="button" class="icon-button" id="sidebarToggle"
+                    aria-label="Collapse sidebar" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M9 4v16"/>
+                </svg>
+            </button>
+
+            <div class="topbar-heading">
+                <h1 class="topbar-title" id="topbarTitle">Student Dashboard</h1>
+                <p class="breadcrumb">Home / Student / Dashboard</p>
+            </div>
+
+            <div class="topbar-spacer"></div>
+            <span class="preview-badge live-badge">LIVE DATA</span>
+
+            <a class="icon-button notification-button" href="notifications.html" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+            </a>
+
+            <div class="profile-area">
+                <button type="button" class="profile-trigger" id="profileTrigger"
+                        aria-expanded="false" aria-label="Open profile menu">
+                    <span class="avatar">TD</span>
+                    <span class="profile-copy">
+                        <span class="profile-name">Thomas Dev</span>
+                        <span class="profile-role">Student</span>
+                    </span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </button>
+                <div class="profile-menu" id="profileMenu">
+                    <a href="profile.html">My Profile</a>
+                    <a href="transcript.html">My Transcript</a>
+                    <a href="/ExamHub/logout">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p data-profile="greeting"
+                       data-profile-greeting="Welcome back, {firstName}. Here is your academic progress.">Welcome back, Thomas. Here is your academic progress.</p>
+                </div>
+                <span class="preview-badge">Kigali Independent University · ULK</span>
+            </div>
+
+            <div class="preview-note">
+                Live backend data: your results are loaded from the student API using the identity stored in
+                the authenticated session. Only registrar-approved results are shown.
+            </div>
+
+            <div class="feedback" id="studentFeedback" role="status" aria-live="polite"></div>
+
+            <section class="student-banner" aria-label="Student identity">
+                <span class="student-avatar" data-profile="avatar">TD</span>
+                <div class="student-identity">
+                    <h2 data-profile="display-name">Thomas Dev</h2>
+                    <p data-profile="programme">Software Engineering</p>
+                </div>
+                <div class="student-meta">
+                    <div>
+                        <span>Registration Number</span>
+                        <strong data-profile="reg-number">ULK/2026/001</strong>
+                    </div>
+                    <div>
+                        <span>Academic Year</span>
+                        <strong data-profile="academic-year">2025/2026</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-cards" aria-label="Academic summary">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-label">Enrolled Modules</div>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2Z"/>
+                                <path d="M8 7h7M8 11h7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="stat-value" id="enrolledModules">0</div>
+                    <div class="stat-hint">This academic year</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-label">Completed Results</div>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l2 2 4-4"/>
+                                <path d="M12 3 5 6v5c0 4.6 2.9 8.4 7 10 4.1-1.6 7-5.4 7-10V6l-7-3Z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="stat-value" id="completedResults">0</div>
+                    <div class="stat-hint">Results recorded</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-label">Passed Modules</div>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="stat-value" id="passedModules">0</div>
+                    <div class="stat-hint">Total of 50 or more</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-label">Credit-Weighted Average</div>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="stat-value" id="weightedAverage">—</div>
+                    <div class="stat-hint">Across completed modules</div>
+                </article>
+            </section>
+
+            <section class="panel" aria-labelledby="resultsHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="resultsHeading">Academic Results</h2>
+                        <p>Your module results for the current academic year.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-small" id="refreshButton">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table student-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Module Code</th>
+                            <th scope="col">Module Name</th>
+                            <th scope="col">Credits</th>
+                            <th scope="col">CA /40</th>
+                            <th scope="col">Exam /60</th>
+                            <th scope="col">Total /100</th>
+                            <th scope="col">Grade</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="studentResultsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="../assets/js/app.js?v=6"></script>
+<script src="../assets/js/marks-model.js?v=6"></script>
+<script src="../assets/js/student-results.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExamHub registrar results management with filters and detail view">
+    <title>Results Management - ExamHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=5">
+    <link rel="stylesheet" href="../assets/css/dashboard.css?v=6">
+    <link rel="stylesheet" href="../assets/css/responsive.css?v=5">
+</head>
+<body data-page="registrar-results" data-title="Results Management"
+      data-api-url="/ExamHub/api/registrar/data"
+      data-pass-mark="50"
+      data-ca-max="40"
+      data-exam-max="60"
+      data-grade-first-min="80"
+      data-grade-middle-min="60"
+      data-grade-lower-min="50"
+      data-grade-first-label="FIRST_CLASS"
+      data-grade-middle-label="MIDDLE_CLASS"
+      data-grade-lower-label="LOWER_CLASS"
+      data-grade-failed-label="FAILED">
+
+<div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5Z"/>
+                    <path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>
+                    <path d="M22 9.5V15"/>
+                </svg>
+            </span>
+            <span><strong>ExamHub</strong><small>RESULTS PORTAL</small></span>
+        </div>
+
+        <nav class="nav-group" aria-label="Administration">
+            <div class="nav-group-title">Administration</div>
+
+            <a class="nav-link" data-nav="registrar-dashboard" href="dashboard.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span class="nav-label">Dashboard</span>
+            </a>
+
+            <a class="nav-link" data-nav="registrar-students" href="students.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3"/>
+                    <path d="M3 20a6 6 0 0 1 12 0"/>
+                    <path d="M17 11a3 3 0 1 0-1-5.8"/>
+                </svg>
+                <span class="nav-label">Students</span>
+            </a>
+
+            <a class="nav-link" data-nav="registrar-results" href="results.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2Z"/>
+                    <path d="M8 7h7M8 11h7"/>
+                </svg>
+                <span class="nav-label">Results</span>
+            </a>
+            <a class="nav-link" data-nav="registrar-review" href="review.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <span class="nav-label">Review</span>
+            </a>
+            <a class="nav-link" data-nav="registrar-lecturer-approvals" href="lecturer-approvals.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="m16 11 2 2 4-4"/>
+                </svg>
+                <span class="nav-label">Lecturer Approvals</span>
+            </a>
+            <a class="nav-link" data-nav="registrar-modules" href="modules.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2Z"/>
+                    <path d="M8 7h7M8 11h7"/>
+                </svg>
+                <span class="nav-label">Modules</span>
+            </a>
+
+            <a class="nav-link" data-nav="registrar-statistics" href="statistics.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 15l4-5 3 3 5-7"/>
+                </svg>
+                <span class="nav-label">Statistics</span>
+            </a>
+
+            <a class="nav-link" data-nav="registrar-xml" href="xml-export.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 21h16"/>
+                </svg>
+                <span class="nav-label">XML Export</span>
+            </a>
+            <a class="nav-link" data-nav="registrar-notifications" href="notifications.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="nav-label">Notifications</span>
+            </a>
+        </nav>
+
+        <nav class="nav-group" aria-label="Account">
+            <div class="nav-group-title">Account</div>
+            <a class="nav-link" data-nav="profile" href="profile.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <span class="nav-label">Profile</span>
+            </a>
+            <a class="nav-link" data-nav="settings" href="settings.html">
+                <span class="nav-label">Settings</span>
+            </a>
+            <a class="nav-link" data-nav="logout" href="/ExamHub/logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M21 19V5a2 2 0 0 0-2-2h-6"/>
+                </svg>
+                <span class="nav-label">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="nav-group-title">Session</div>
+            <div data-session-role style="padding: 0 12px; font-size: 0.78rem; color: #94A3B8;">Registrar access · ULK</div>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button type="button" class="icon-button mobile-menu-button" id="mobileMenuButton"
+                    aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <button type="button" class="icon-button" id="sidebarToggle"
+                    aria-label="Collapse sidebar" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+                </svg>
+            </button>
+            <div class="topbar-heading">
+                <h1 class="topbar-title" id="topbarTitle">Results Management</h1>
+                <p class="breadcrumb">Home / Registrar / Results</p>
+            </div>
+            <div class="topbar-spacer"></div>
+            <span class="preview-badge live-badge">LIVE DATA</span>
+            <a class="icon-button notification-button" href="notifications.html" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>
+                </svg>
+            </a>
+            <div class="profile-area">
+                <button type="button" class="profile-trigger" id="profileTrigger"
+                        aria-expanded="false" aria-label="Open profile menu">
+                    <span class="avatar">AL</span>
+                    <span class="profile-copy"><span class="profile-name">alice</span><span class="profile-role">Registrar</span></span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </button>
+                <div class="profile-menu" id="profileMenu">
+                    <a href="profile.html">My profile</a><a href="settings.html">Settings</a><a href="/ExamHub/logout">Sign out</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Results Management</h1>
+                    <p data-profile="greeting"
+                       data-profile-greeting="Signed in as {displayName}. View and filter all academic results across the department.">View and filter all academic results across the department.</p>
+                </div>
+                <span class="preview-badge">Kigali Independent University · ULK</span>
+                <button type="button" class="btn btn-secondary btn-small" id="refreshButton">Refresh</button>
+            </div>
+
+            <div class="preview-note">
+                Live backend data: all results load from the registrar API using MySQL records.
+            </div>
+
+            <div class="feedback" id="registrarFeedback" role="status" aria-live="polite"></div>
+
+            <section class="panel" aria-labelledby="filterResultsHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="filterResultsHeading">Filter Results</h2>
+                        <p>Combine filters to narrow the academic record set.</p>
+                    </div>
+                    <div class="count-pill">Showing <span id="resultCount">0</span> result(s)</div>
+                </div>
+
+                <div class="results-filters">
+                    <label for="resultModuleFilter">
+                        <span class="filter-label">Module</span>
+                        <select class="filter-select" id="resultModuleFilter">
+                            <option value="">All modules</option>
+                        </select>
+                    </label>
+                    <label for="resultStudentFilter">
+                        <span class="filter-label">Student</span>
+                        <select class="filter-select" id="resultStudentFilter">
+                            <option value="">All students</option>
+                        </select>
+                    </label>
+                    <label for="resultProgrammeFilter">
+                        <span class="filter-label">Programme</span>
+                        <select class="filter-select" id="resultProgrammeFilter">
+                            <option value="">All programmes</option>
+                        </select>
+                    </label>
+                    <label for="resultGradeFilter">
+                        <span class="filter-label">Grade</span>
+                        <select class="filter-select" id="resultGradeFilter">
+                            <option value="">All grades</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="academicResultsHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="academicResultsHeading">Academic Results</h2>
+                        <p>Use the Details button to inspect a single result record.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table registrar-results-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Reg No.</th>
+                            <th scope="col">Student</th>
+                            <th scope="col">Programme</th>
+                            <th scope="col">Module</th>
+                            <th scope="col">CA /40</th>
+                            <th scope="col">Exam /60</th>
+                            <th scope="col">Total /100</th>
+                            <th scope="col">Grade</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel detail-panel" aria-labelledby="resultDetailTitle">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="resultDetailTitle">Result details</h2>
+                        <p>Detailed view of the selected result.</p>
+                    </div>
+                </div>
+                <div id="resultDetail">
+                    <p class="empty-state">Select a row to view result details.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="../assets/js/app.js?v=6"></script>
+<script src="../assets/js/marks-model.js?v=6"></script>
+<script src="../assets/js/registrar.js"></script>
+</body>
+</html>

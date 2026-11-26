@@ -1,0 +1,5 @@
+EXAMHUB_CUSTOM_EXCEPTION_REPORT
+CLASS=NegativeValueException | CODE=NEGATIVE_VALUE | HTTP=400 | MESSAGE=CA mark cannot be negative. Enter zero or a positive value.
+CLASS=ValueOutOfRangeException | CODE=VALUE_OUT_OF_RANGE | HTTP=400 | MESSAGE=Exam mark must be between 0 and 60.
+CLASS=DuplicateEntryException | CODE=DUPLICATE_ENTRY | HTTP=400 | MESSAGE=Student 3 is listed twice. Remove the duplicate and try again.
+CLASS=StudentNotFoundException | CODE=STUDENT_NOT_FOUND | HTTP=404 | MESSAGE=The student record linked to this account could not be found. Contact the registrar.

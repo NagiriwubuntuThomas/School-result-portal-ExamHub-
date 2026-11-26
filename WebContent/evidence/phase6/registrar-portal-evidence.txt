@@ -1,0 +1,136 @@
+ExamHub Phase 6 Evidence - Registrar Portal Redesign
+Date: 2026-11-25
+Status: Complete, awaiting user confirmation before Phase 7
+
+Source files changed
+1. D:\ExamHubProject\ExamHub\WebContent\registrar\dashboard.html
+2. D:\ExamHubProject\ExamHub\WebContent\registrar\students.html
+3. D:\ExamHubProject\ExamHub\WebContent\registrar\results.html
+4. D:\ExamHubProject\ExamHub\WebContent\registrar\statistics.html
+5. D:\ExamHubProject\ExamHub\WebContent\registrar\xml-export.html
+
+Evidence file added
+D:\ExamHubProject\ExamHub\WebContent\evidence\phase6\registrar-portal-evidence.txt
+
+What changed
+- Added page meta descriptions.
+- Added ULK institution badge in each page head.
+- Added profile-copy wrapper around profile name and role.
+- Added aria-labelledby to panel headings with matching heading IDs.
+- Added stat icons to dashboard and statistics summary cards.
+- Fixed dashboard aria-label typo: " Academic overview" -> "Academic overview".
+
+What was preserved
+- HTML5, CSS3, vanilla JavaScript, Servlets, Tomcat 9, MySQL, JDBC, XML/XSD/XSLT,
+  XMLHttpRequest, Chart.js and QUnit stack.
+- data-page, data-title, data-api-url, grading data attributes and script versions.
+- /ExamHub/api/registrar/data on the four data pages.
+- /ExamHub/export/results download link with download attribute on xml-export.html.
+- All required JavaScript IDs, filters, tables, feedback areas and chart containers.
+- No CSS, JS, backend, database, endpoint, grading or authentication logic changed.
+
+Static checks
+- dashboard.html: data-page=registrar-dashboard, data-title=Registrar Dashboard,
+  api=/ExamHub/api/registrar/data, missingIds=none, missingAriaTargets=none,
+  ariaPanels=3, externalLinks=0, staticStudentId=False, profileCopy=True,
+  universityBadge=True, metaDescription=True, headerCount=12, scriptsOk=True.
+- students.html: data-page=registrar-students, data-title=Student Management,
+  api=/ExamHub/api/registrar/data, missingIds=none, missingAriaTargets=none,
+  ariaPanels=3, externalLinks=0, staticStudentId=False, profileCopy=True,
+  universityBadge=True, metaDescription=True, headerCount=6, scriptsOk=True.
+- results.html: data-page=registrar-results, data-title=Results Management,
+  api=/ExamHub/api/registrar/data, missingIds=none, missingAriaTargets=none,
+  ariaPanels=3, externalLinks=0, staticStudentId=False, profileCopy=True,
+  universityBadge=True, metaDescription=True, headerCount=10, scriptsOk=True.
+- statistics.html: data-page=registrar-statistics, data-title=Academic Statistics,
+  api=/ExamHub/api/registrar/data, missingIds=none, missingAriaTargets=none,
+  ariaPanels=3, externalLinks=0, staticStudentId=False, profileCopy=True,
+  universityBadge=True, metaDescription=True, headerCount=0, scriptsOk=True.
+- xml-export.html: data-page=registrar-xml, data-title=XML Reports, api=none,
+  missingIds=none, missingAriaTargets=none, ariaPanels=4, externalLinks=0,
+  staticStudentId=False, profileCopy=True, universityBadge=True,
+  metaDescription=True, headerCount=0, scriptsOk=True, xmlDownloadOk=True.
+- Grading config unchanged on dashboard, students, results and statistics:
+  pass mark 50, CA max 40, exam max 60, grade minimums 80/60/50,
+  labels FIRST_CLASS/MIDDLE_CLASS/LOWER_CLASS/FAILED.
+- dashboard.css source hash equals deployed hash.
+
+Browser preview checks (local file previews, no authenticated HTTP session)
+- dashboard.html: title=Registrar Dashboard - ExamHub, topbar=Registrar Dashboard,
+  active nav=registrar-dashboard, namespace keys=ExamHubMarks,ExamHubRegistrar,
+  required IDs present, profile wrapper present, ULK badge present.
+- students.html: title=Student Management - ExamHub, topbar=Student Management,
+  active nav=registrar-students, namespace keys=ExamHubMarks,ExamHubRegistrar,
+  required IDs present, profile wrapper present, ULK badge present.
+- results.html: title=Results Management - ExamHub, topbar=Results Management,
+  active nav=registrar-results, namespace keys=ExamHubMarks,ExamHubRegistrar,
+  required IDs present, profile wrapper present, ULK badge present.
+- statistics.html: title=Academic Statistics - ExamHub, topbar=Academic Statistics,
+  active nav=registrar-statistics, namespace keys=ExamHubMarks,ExamHubRegistrar,
+  required IDs present, profile wrapper present, ULK badge present.
+- xml-export.html: title=XML Reports - ExamHub, topbar=XML Reports,
+  active nav=registrar-xml, namespace keys=ExamHubXmlReports,
+  required IDs present, profile wrapper present, ULK badge present,
+  download link href=/ExamHub/export/results with download attribute.
+- Programmatic .click() checks passed on all five pages:
+  sidebar collapsed then restored with aria-pressed true/false,
+  mobile sidebar opened then closed by overlay with aria-expanded true/false,
+  profile menu opened then closed by outside click with aria-expanded true/false.
+  Real mouse click was not used in Phase 6.
+
+Console check
+- No JavaScript syntax or reference errors were observed.
+- Expected local-preview fetch blocks only:
+  file:///D:/ExamHub/api/profile on all five pages,
+  file:///D:/ExamHub/api/registrar/data on four data pages,
+  file:///D:/ExamHub/export/results on xml-export.html.
+- These blocks happen because file:// has no authenticated HTTP session.
+
+Deployment and hash verification
+Destination: D:\ExamHubProject\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ExamHub\registrar
+- dashboard.html MATCH=True
+  SOURCE=49614A3A813DDE16063DF31E5716C348822516B5913F286EC8F5EBCDD7EFE6EA
+  DEPLOYED=49614A3A813DDE16063DF31E5716C348822516B5913F286EC8F5EBCDD7EFE6EA
+- students.html MATCH=True
+  SOURCE=1D84F14BDAA46662E747D09254376D9AE1E0E28744CB1A112A85A5752AC6B1BF
+  DEPLOYED=1D84F14BDAA46662E747D09254376D9AE1E0E28744CB1A112A85A5752AC6B1BF
+- results.html MATCH=True
+  SOURCE=653E9A9A21FB416DA02E0AFFF55C111396981822099AC53DAB18E05770F1DD4B
+  DEPLOYED=653E9A9A21FB416DA02E0AFFF55C111396981822099AC53DAB18E05770F1DD4B
+- statistics.html MATCH=True
+  SOURCE=19E2D7107CD4D241B1C4B631626CBDDB7DAC773A1CE70EE512C3EBC7BB0B4DE7
+  DEPLOYED=19E2D7107CD4D241B1C4B631626CBDDB7DAC773A1CE70EE512C3EBC7BB0B4DE7
+- xml-export.html MATCH=True
+  SOURCE=384BD6765B9B21BC6FF4A3B14D33084BEE06F0358FF98E1E78E5C072B421D457
+  DEPLOYED=384BD6765B9B21BC6FF4A3B14D33084BEE06F0358FF98E1E78E5C072B421D457
+- DASHBOARD_CSS_UNCHANGED=True
+
+HTTP checks on http://localhost:8080/ExamHub
+- /login.html -> 200
+- /assets/css/style.css?v=5 -> 200
+- /assets/css/dashboard.css?v=5 -> 200
+- /assets/css/responsive.css?v=5 -> 200
+- /assets/js/app.js?v=5 -> 200
+- /assets/js/marks-model.js -> 200
+- /assets/js/registrar.js -> 200
+- /assets/js/xml-export.js?v=1 -> 200
+- /assets/vendor/chart.umd.min.js -> 200
+- /registrar/dashboard.html unauthenticated -> 302
+- /registrar/students.html unauthenticated -> 302
+- /registrar/results.html unauthenticated -> 302
+- /registrar/statistics.html unauthenticated -> 302
+- /registrar/xml-export.html unauthenticated -> 302
+
+Problems found and limitations
+- Local file preview cannot call authenticated APIs; the observed fetch blocks are expected.
+- Authenticated role-page rendering with real MySQL data was not performed.
+- Real registrar data loading, filtering, saving and XML export actions were not performed.
+- No credentials or session data were used or stored.
+- The pre-existing browser tab for http://192.168.1.76:8080/ExamHub/login.html still showed
+  502 Bad Gateway. localhost:8080 checks worked.
+- Git remains unavailable on PATH and this workspace is not a Git repository, so no commit
+  history was created.
+- All changes remain uncommitted.
+
+Next step
+Phase 7 integration checks after user confirmation.

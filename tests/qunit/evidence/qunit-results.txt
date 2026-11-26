@@ -1,0 +1,51 @@
+ExamHub QUnit evidence
+======================
+
+QUnit version: 2.24.1
+Test runner: /ExamHub/tests/qunit/qunit.html
+Source files tested:
+- /ExamHub/assets/js/marks-model.js
+- /ExamHub/assets/js/student-results.js
+
+TDD step 1 - tests written before the helper existed
+----------------------------------------------------
+Result text:
+17 tests completed in 43 milliseconds, with 3 failed, 0 skipped, and 0 todo.
+38 assertions of 41 passed, 3 failed.
+
+Expected failing tests:
+- Weighted average uses the real credit values
+- Weighted average returns null when no valid credits exist
+- Weighted average ignores rows without a total
+
+Cause:
+window.ExamHubStudent.calculateWeightedAverage was not exposed yet.
+
+Evidence image:
+qunit-failing.png
+
+TDD step 2 - helper implemented
+-------------------------------
+Change made:
+- Added a pure calculateWeightedAverage(rows) function in student-results.js.
+- StudentPage.renderSummary now uses that helper.
+- The helper is exported as window.ExamHubStudent.calculateWeightedAverage.
+
+TDD step 3 - tests rerun
+------------------------
+Result text:
+17 tests completed in 16 milliseconds, with 0 failed, 0 skipped, and 0 todo.
+41 assertions of 41 passed, 0 failed.
+
+Evidence image:
+qunit-passing.png
+
+Coverage
+--------
+CA validation: 0, 40, 41, 40.01, negative, empty and non-numeric values.
+Exam validation: 0, 60, 61, 60.01 and negative values.
+Total calculation: CA + exam.
+Grade boundaries: 0, 49.99, 50, 59.99, 60, 79.99, 80 and 100.
+Pass/fail boundary: 49 and 50.
+Credit-weighted average: real credits, no valid credits, and missing totals.
+API row normalisation: string to number and string to boolean conversion.

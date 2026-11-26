@@ -1,0 +1,123 @@
+ExamHub WF6 Integration Evidence
+Date: 2026-11-25
+
+Purpose
+-------
+This is the final integration check for the results workflow:
+lecturer enters marks, lecturer submits, registrar reviews and approves,
+student sees approved results, and registrar XML export includes approved
+results. All checks used the real application and real database records.
+Temporary changes were restored.
+
+Workflow files in place
+-----------------------
+- database/workflow_migration.sql
+- src/main/java/com/examhub/model/ResultInfo.java
+- src/main/java/com/examhub/model/SubmitSummary.java
+- src/main/java/com/examhub/dao/ResultsWorkflowDao.java
+- src/main/java/com/examhub/dao/AcademicDataDao.java
+- src/main/java/com/examhub/web/JsonModels.java
+- src/main/java/com/examhub/web/LecturerSubmitServlet.java
+- src/main/java/com/examhub/web/RegistrarReviewServlet.java
+- src/main/java/com/examhub/web/RegistrarDecisionServlet.java
+- src/main/java/com/examhub/web/StudentResultsServlet.java
+- src/main/java/com/examhub/web/StudentTranscriptServlet.java
+- src/main/java/com/examhub/web/XmlExportServlet.java
+- src/main/java/com/examhub/util/XmlExportWriter.java
+- WebContent/WEB-INF/web.xml
+- WebContent/lecturer/marks-entry.html
+- WebContent/assets/js/marks-controller.js
+- WebContent/assets/js/marks-model.js
+- WebContent/assets/js/marks-view.js
+- WebContent/assets/css/workflow.css
+- WebContent/registrar/review.html
+- WebContent/assets/js/review.js
+- WebContent/student/results.html
+- WebContent/student/transcript.html
+- WebContent/student/dashboard.html
+- WebContent/registrar/xml-export.html
+- Evidence folders: evidence/wf3, evidence/wf4, evidence/wf5
+
+No new framework was introduced. HTML5, CSS3, vanilla JavaScript, Java
+Servlets, Tomcat 9, MySQL, JDBC, XML/XSD/XSLT, XMLHttpRequest, Chart.js and
+QUnit remain the supported technologies.
+
+Controlled end-to-end test
+--------------------------
+Starting point: all 32 results were APPROVED.
+
+A real result was temporarily moved back to DRAFT:
+- result_id = 1
+- module = AWP401
+- student = ULK/2026/001
+- original workflow fields were saved before the change
+
+Step 1 - Lecturer submits:
+- Lecturer API returned HTTP 200.
+- Result 1 showed workflowStatus DRAFT before the submit.
+- POST /ExamHub/api/lecturer/submit with moduleId 1 returned HTTP 200.
+- Response: success=true, submittedRows=1, missingRows=0.
+- Response message: "1 result record(s) submitted for registrar review."
+- Lecturer API then showed workflowStatus SUBMITTED and
+  submittedByUsername Gracie.
+
+Step 2 - Registrar reviews:
+- Registrar review API returned HTTP 200.
+- Summary before decision: APPROVED=31, SUBMITTED=1, DRAFT=0, REJECTED=0.
+- The queue contained result_id 1 with submittedByUsername Gracie.
+- Fresh review page showed one submitted row with a working selection checkbox.
+
+Step 3 - Registrar approves:
+- POST /ExamHub/api/registrar/decision with decision APPROVE and resultIds [1]
+  returned HTTP 200.
+- Response: success=true, decision=APPROVED, reviewedRows=1.
+- Response message: "1 result record(s) approved."
+- Fresh review page then showed APPROVED=32, SUBMITTED=0 and 0 queue rows.
+
+Step 4 - Student sees the approved result:
+- Student results API returned HTTP 200 with 4 rows:
+  AWP401, DBM401, NWS401, SAD401.
+- Student results page showed 4 rows including AWP401.
+- Transcript API returned the same 4 approved rows.
+- Transcript page showed 4 rows and result count 4.
+
+Step 5 - XML export includes the approved result:
+- Registrar XML export returned HTTP 200 with
+  Content-Type application/xml;charset=UTF-8.
+- XML contained 8 students and 32 module results.
+- The student's XML transcript contained AWP401 again.
+- XSLT files loaded with XMLHttpRequest and transformed in the browser.
+
+Database restore and final state
+--------------------------------
+- Restore command reported DATA_RESTORED=PASS.
+- The temporary state file was removed.
+- Final registrar review API: APPROVED=32, SUBMITTED=0, DRAFT=0,
+  REJECTED=0, missingMarks=0, results=32.
+- Final XML export: 8 students and 32 module results.
+- Final student results: 4 rows including AWP401.
+- Final lecturer API: all 32 results APPROVED; Submit for Review disabled with
+  title "All saved results are already approved."
+- No academic marks were permanently changed by WF6.
+
+Role protection checks
+----------------------
+- Registrar session calling the student results API received HTTP 403.
+- Student session calling the XML export received HTTP 403.
+- Student identity for results and transcript came only from the session.
+
+Final static and regression checks
+----------------------------------
+- Full Java compile completed with COMPILE_OK=true.
+- 14 non-vendor JavaScript files passed node --check.
+- 15 HTML files had no duplicate IDs and no missing local src/href references.
+- No mojibake sequences remained in WebContent HTML files.
+- QUnit at /ExamHub/tests/qunit/qunit.html completed:
+  17 tests, 41 assertions, 0 failed.
+- Fresh registrar, student and lecturer pages had no console errors.
+
+Outcome
+-------
+The complete results workflow is working end to end. Unapproved results stay
+hidden from students and XML export. Approval is required before release.
+The live database is left in its original approved state.

@@ -1,0 +1,32 @@
+ExamHub XML export - documented XPath expressions
+=================================================
+
+These expressions are demonstrated against /ExamHub/export/results.
+
+1. Select every student in the export.
+
+   /resultsExport/students/student
+
+2. Select one student using a predicate on the registration number attribute.
+
+   /resultsExport/students/student[@regNumber='ULK/2026/001']
+
+3. Select every module result for module AWP401.
+
+   /resultsExport/students/student/modules/module[@code='AWP401']
+
+4. Select only first-class results using a numeric predicate on total.
+
+   /resultsExport/students/student/modules/module[number(total) >= 80]
+
+5. Select students who have at least one failed module.
+
+   /resultsExport/students/student[modules/module[grade='FAILED']]
+
+6. Select modules worth four or more credits.
+
+   /resultsExport/students/student/modules/module[number(@credits) >= 4]
+
+7. Count passed results for one student.
+
+   count(/resultsExport/students/student[@regNumber='ULK/2026/001']/modules/module[status='PASS'])

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- ExamHub academic results export generated from MySQL. --><resultsExport academicYear="2025/2026" generatedAt="2026-11-24T19:03:06.990624700Z" generatedBy="ExamHub Registrar Export Servlet" passMark="50.00" university="Kigali Independent University (ULK)">
+  <!-- Totals and grades are calculated by the servlet using web.xml grading rules. -->
+  <grading>
+    <passMark>50.00</passMark>
+    <caMax>40.00</caMax>
+    <examMax>60.00</examMax>
+    <firstClassMin>80.00</firstClassMin>
+    <middleClassMin>60.00</middleClassMin>
+    <lowerClassMin>50.00</lowerClassMin>
+    <firstClassLabel>FIRST_CLASS</firstClassLabel>
+    <middleClassLabel>MIDDLE_CLASS</middleClassLabel>
+    <lowerClassLabel>LOWER_CLASS</lowerClassLabel>
+    <failedLabel>FAILED</failedLabel>
+  </grading>
+  <students>
+    <student creditWeightedAverage="84.75" programme="Software Engineering" regNumber="ULK/2026/001">
+      <name>Thomas Dev</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">35.00</caMark>
+          <examMark maximum="60.00">52.00</examMark>
+          <total maximum="100.00">87.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">32.00</caMark>
+          <examMark maximum="60.00">55.00</examMark>
+          <total maximum="100.00">87.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">36.00</caMark>
+          <examMark maximum="60.00">48.00</examMark>
+          <total maximum="100.00">84.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">30.00</caMark>
+          <examMark maximum="60.00">50.00</examMark>
+          <total maximum="100.00">80.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="87.58" programme="Software Engineering" regNumber="ULK/2026/002">
+      <name>Alice Ishimwe</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">38.00</caMark>
+          <examMark maximum="60.00">55.00</examMark>
+          <total maximum="100.00">93.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">34.00</caMark>
+          <examMark maximum="60.00">51.00</examMark>
+          <total maximum="100.00">85.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">37.00</caMark>
+          <examMark maximum="60.00">56.00</examMark>
+          <total maximum="100.00">93.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">29.00</caMark>
+          <examMark maximum="60.00">53.00</examMark>
+          <total maximum="100.00">82.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="86.92" programme="Software Engineering" regNumber="ULK/2026/003">
+      <name>Gracie Dev</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">31.00</caMark>
+          <examMark maximum="60.00">49.00</examMark>
+          <total maximum="100.00">80.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">35.00</caMark>
+          <examMark maximum="60.00">54.00</examMark>
+          <total maximum="100.00">89.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">39.00</caMark>
+          <examMark maximum="60.00">57.00</examMark>
+          <total maximum="100.00">96.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">33.00</caMark>
+          <examMark maximum="60.00">52.00</examMark>
+          <total maximum="100.00">85.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="96.00" programme="Software Engineering" regNumber="ULK/2026/004">
+      <name>Imanzi Aline</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">38.00</caMark>
+          <examMark maximum="60.00">57.00</examMark>
+          <total maximum="100.00">95.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">39.00</caMark>
+          <examMark maximum="60.00">58.00</examMark>
+          <total maximum="100.00">97.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">40.00</caMark>
+          <examMark maximum="60.00">60.00</examMark>
+          <total maximum="100.00">100.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">37.00</caMark>
+          <examMark maximum="60.00">56.00</examMark>
+          <total maximum="100.00">93.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="76.00" programme="Software Engineering" regNumber="ULK/2026/005">
+      <name>Mugisha Dylan</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">32.00</caMark>
+          <examMark maximum="60.00">45.00</examMark>
+          <total maximum="100.00">77.00</total>
+          <grade>MIDDLE_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">30.00</caMark>
+          <examMark maximum="60.00">44.00</examMark>
+          <total maximum="100.00">74.00</total>
+          <grade>MIDDLE_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">31.00</caMark>
+          <examMark maximum="60.00">43.00</examMark>
+          <total maximum="100.00">74.00</total>
+          <grade>MIDDLE_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">33.00</caMark>
+          <examMark maximum="60.00">46.00</examMark>
+          <total maximum="100.00">79.00</total>
+          <grade>MIDDLE_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="52.67" programme="Software Engineering" regNumber="ULK/2026/006">
+      <name>Niyonsaba Erica</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">26.00</caMark>
+          <examMark maximum="60.00">28.00</examMark>
+          <total maximum="100.00">54.00</total>
+          <grade>LOWER_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">25.00</caMark>
+          <examMark maximum="60.00">27.00</examMark>
+          <total maximum="100.00">52.00</total>
+          <grade>LOWER_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">27.00</caMark>
+          <examMark maximum="60.00">29.00</examMark>
+          <total maximum="100.00">56.00</total>
+          <grade>LOWER_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">24.00</caMark>
+          <examMark maximum="60.00">26.00</examMark>
+          <total maximum="100.00">50.00</total>
+          <grade>LOWER_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="41.08" programme="Software Engineering" regNumber="ULK/2026/007">
+      <name>Uwase Bella</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">20.00</caMark>
+          <examMark maximum="60.00">22.00</examMark>
+          <total maximum="100.00">42.00</total>
+          <grade>FAILED</grade>
+          <status>FAIL</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">18.00</caMark>
+          <examMark maximum="60.00">20.00</examMark>
+          <total maximum="100.00">38.00</total>
+          <grade>FAILED</grade>
+          <status>FAIL</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">19.00</caMark>
+          <examMark maximum="60.00">21.00</examMark>
+          <total maximum="100.00">40.00</total>
+          <grade>FAILED</grade>
+          <status>FAIL</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">22.00</caMark>
+          <examMark maximum="60.00">23.00</examMark>
+          <total maximum="100.00">45.00</total>
+          <grade>FAILED</grade>
+          <status>FAIL</status>
+        </module>
+      </modules>
+    </student>
+    <student creditWeightedAverage="65.33" programme="Software Engineering" regNumber="ULK/2026/008">
+      <name>Kwizera Brian</name>
+      <modules>
+        <module code="AWP401" credits="3">
+          <moduleName>Advanced Web Programming</moduleName>
+          <caMark maximum="40.00">36.00</caMark>
+          <examMark maximum="60.00">54.00</examMark>
+          <total maximum="100.00">90.00</total>
+          <grade>FIRST_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="DBM401" credits="4">
+          <moduleName>Database Management Systems</moduleName>
+          <caMark maximum="40.00">30.00</caMark>
+          <examMark maximum="60.00">43.00</examMark>
+          <total maximum="100.00">73.00</total>
+          <grade>MIDDLE_CLASS</grade>
+          <status>PASS</status>
+        </module>
+        <module code="NWS401" credits="2">
+          <moduleName>Networking Systems</moduleName>
+          <caMark maximum="40.00">15.00</caMark>
+          <examMark maximum="60.00">18.00</examMark>
+          <total maximum="100.00">33.00</total>
+          <grade>FAILED</grade>
+          <status>FAIL</status>
+        </module>
+        <module code="SAD401" credits="3">
+          <moduleName>System Analysis and Design</moduleName>
+          <caMark maximum="40.00">25.00</caMark>
+          <examMark maximum="60.00">27.00</examMark>
+          <total maximum="100.00">52.00</total>
+          <grade>LOWER_CLASS</grade>
+          <status>PASS</status>
+        </module>
+      </modules>
+    </student>
+  </students>
+</resultsExport>

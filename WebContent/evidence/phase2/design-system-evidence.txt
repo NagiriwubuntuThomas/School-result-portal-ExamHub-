@@ -1,0 +1,82 @@
+EXAMHUB PHASE 2 DESIGN SYSTEM EVIDENCE
+======================================
+
+Date: 2026-11-25
+Tomcat: running, port 8080 listening
+Application base: http://localhost:8080/ExamHub
+
+Files changed
+-------------
+CSS:
+- WebContent/assets/css/style.css
+- WebContent/assets/css/dashboard.css
+- WebContent/assets/css/responsive.css
+- WebContent/assets/css/auth.css
+- WebContent/assets/css/transcript.css
+
+JavaScript:
+- WebContent/assets/js/app.js
+
+HTML:
+- login.html
+- student/dashboard.html
+- student/results.html
+- student/transcript.html
+- lecturer/dashboard.html
+- lecturer/class-results.html
+- lecturer/marks-entry.html
+- registrar/dashboard.html
+- registrar/students.html
+- registrar/results.html
+- registrar/statistics.html
+- registrar/xml-export.html
+
+Design system changes
+---------------------
+- Removed the remote Google Fonts import; the app now uses a local-first system font stack.
+- Added semantic CSS variables for palette, spacing, radius, shadows, motion, sidebar and topbar dimensions.
+- Kept all legacy variable names as aliases so existing component rules continue to work.
+- Consolidated duplicated dashboard override blocks into the base component rules.
+- Centralized sidebar, topbar, cards, stats, tables, badges, buttons, forms, feedback, empty states,
+  charts, student banner, registrar cards and XML output components.
+- Consolidated responsive rules into three breakpoints: 1180px, 900px and 640px.
+- Moved the XML page's inline <style> block into the shared dashboard stylesheet.
+- Kept transcript print rules and no-print behavior intact.
+- Fixed the shared Escape handler so the mobile menu button aria-expanded state is reset.
+
+Static checks
+-------------
+- CSS brace balance: auth 61/61, dashboard 178/178, responsive 47/47, style 18/18, transcript 65/65.
+- Remote font import in served CSS: absent.
+- Required existing class coverage: present.
+- XML page inline style block: removed after shared rules were added.
+- app.js Escape accessibility fix: present in deployed asset.
+
+Deployment checks
+-----------------
+All changed source files were copied to the active Tomcat staging deployment and verified with SHA-256 hashes.
+Files published: 18.
+
+HTTP checks
+-----------
+/login.html: 200
+/assets/css/style.css?v=5: 200
+/assets/css/dashboard.css?v=5: 200
+/assets/css/responsive.css?v=5: 200
+/assets/css/auth.css?v=5: 200
+/assets/css/transcript.css?v=5: 200
+/assets/js/app.js?v=5: 200
+
+Unauthenticated role pages still redirect as expected:
+- all student pages: 302
+- all lecturer pages: 302
+- all registrar pages: 302
+
+Checks not performed
+--------------------
+- In-app browser console checks were not performed because the desktop browser was disconnected.
+- Authenticated role-page rendering was not performed because the saved session cookies had expired.
+- QUnit was not rerun because its runner requires the browser and the browser was disconnected.
+- Screenshot capture was not performed because no visible browser tab was available.
+
+No backend, database, endpoint, grading or authentication logic was changed in this phase.

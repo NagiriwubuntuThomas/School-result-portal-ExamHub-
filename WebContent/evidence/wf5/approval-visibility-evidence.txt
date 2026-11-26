@@ -1,0 +1,89 @@
+ExamHub WF5 Approval-Only Visibility Evidence
+Date: 2026-11-25
+
+Scope
+-----
+This evidence verifies that students and the registrar XML export can only see
+registrar-approved results. Student identity comes from the authenticated
+session. No student id was supplied by the URL or by the frontend.
+
+Backend behaviour already in place
+----------------------------------
+- StudentResultsServlet requires the STUDENT role and calls
+  findApprovedResultsByStudent(session studentId).
+- StudentTranscriptServlet requires the STUDENT role and calls
+  findApprovedResultsByStudent(session studentId).
+- XmlExportServlet requires the REGISTRAR role and calls findApprovedResults().
+- XmlExportWriter also skips any result whose workflowStatus is not APPROVED.
+
+Files changed in this phase
+---------------------------
+- WebContent/student/results.html
+- WebContent/student/dashboard.html
+- WebContent/student/transcript.html
+- WebContent/registrar/xml-export.html
+- WebContent/registrar/dashboard.html (encoding fix)
+- WebContent/registrar/students.html (encoding fix)
+- WebContent/registrar/results.html (encoding fix)
+- WebContent/registrar/statistics.html (encoding fix)
+
+The page notes now state that only registrar-approved results are shown or
+included. No academic data or calculation logic was changed in the frontend.
+
+Baseline with all results approved
+----------------------------------
+- Student results API returned HTTP 200 with 4 rows for the signed-in student:
+  AWP401, DBM401, NWS401, SAD401.
+- Student results page showed 4 rows.
+- Transcript API returned HTTP 200 with the same 4 module codes.
+- Transcript page showed 4 rows and a result count of 4.
+- XML export returned HTTP 200 with Content-Type application/xml;charset=UTF-8.
+- XML contained 8 students and 32 approved module results.
+- The student's XML transcript contained AWP401, DBM401, NWS401 and SAD401.
+- XSLT transforms loaded with XMLHttpRequest and rendered in the browser.
+- No console errors were found on the student or XML pages.
+
+Controlled pending-result test
+------------------------------
+One real approved result was temporarily changed:
+- result_id = 1
+- module code = AWP401
+- student = ULK/2026/001
+- new workflow status = SUBMITTED
+The original workflow fields were saved before the change.
+
+After the temporary change:
+- Student results API returned 3 rows: DBM401, NWS401, SAD401.
+- Student results page showed 3 rows and no AWP401 text.
+- Transcript API returned 3 rows and the page result count was 3.
+- Transcript page showed no AWP401 text.
+- XML export contained 31 module results instead of 32.
+- The student's XML transcript contained only DBM401, NWS401 and SAD401.
+- The XSLT transcript output also omitted AWP401.
+- No console errors were found during the controlled test.
+
+Role checks
+-----------
+- A registrar session calling the student results API received HTTP 403.
+- A student session calling the XML export received HTTP 403.
+
+Restore and final live state
+----------------------------
+- Restore command reported DATA_RESTORED=PASS and removed the saved state file.
+- Student results returned 4 rows again, including AWP401.
+- Transcript returned 4 rows again, including AWP401.
+- Registrar review API reported APPROVED=32, SUBMITTED=0, DRAFT=0,
+  REJECTED=0, missingMarks=0 and results=32.
+- XML export returned 8 students and 32 module results again.
+- The student's XML transcript included AWP401 again.
+- No academic marks were permanently changed by WF5.
+
+Regression checks
+-----------------
+- Full Java compile completed with COMPILE_OK=true.
+- QUnit at /ExamHub/tests/qunit/qunit.html completed:
+  17 tests, 41 assertions, 0 failed. No console errors.
+- HTML checks on student results, student dashboard, transcript and XML export
+  found no duplicate IDs and no missing local src/href references.
+- The mojibake introduced in five registrar HTML files during WF4 was corrected.
+  A search of WebContent HTML files found no remaining mojibake sequences.

@@ -1,0 +1,68 @@
+ExamHub final regression evidence
+Date: 2026-11-26
+Mode: read-only application and database checks. No academic data was created, edited or deleted.
+
+Scope
+- Anonymous access protection.
+- Login redirects for STUDENT, LECTURER and REGISTRAR.
+- Role pages and key APIs for each role.
+- Wrong-role API and XML export protection.
+- Results workflow database state.
+- QUnit regression suite.
+
+Authentication checks
+- Anonymous GET /student/dashboard.html returned 302 to login.html.
+- Anonymous GET /api/student/results returned 401.
+- STUDENT login returned 302 to /student/dashboard.html with a session cookie.
+- LECTURER login returned 302 to /lecturer/dashboard.html with a session cookie.
+- REGISTRAR login returned 302 to /registrar/dashboard.html with a session cookie.
+- Credential values were read from a temporary local file and were removed after the run. No credential value is recorded here.
+
+Student role checks
+- /student/dashboard.html returned 200.
+- /api/student/results returned 200 and included studentId.
+- /api/student/transcript returned 200 and included rows.
+- /api/profile returned 200.
+- /api/lecturer/results returned 403.
+- /api/registrar/data returned 403.
+- /export/results returned 403.
+
+Lecturer role checks
+- /lecturer/dashboard.html returned 200.
+- /api/lecturer/results returned 200.
+- /api/profile returned 200.
+- /api/registrar/data returned 403.
+- /api/student/results returned 403.
+
+Registrar role checks
+- /registrar/dashboard.html returned 200.
+- /api/registrar/data returned 200.
+- /api/registrar/review returned 200.
+- /api/profile returned 200.
+- /export/results returned 200 with content type application/xml;charset=UTF-8.
+- /api/student/results returned 403.
+
+Totals
+- 27 HTTP checks passed.
+- 0 HTTP checks failed.
+
+Results workflow database state
+- APPROVED=32.
+- DRAFT=0.
+- SUBMITTED=0.
+- REJECTED=0.
+- reviewed_at_set=0. The 32 legacy approved rows were migrated as approved without review timestamps; this matches the earlier workflow migration and is not a new change.
+
+Database totals after the run
+- users=10.
+- students=8.
+- enrollments=32.
+- results=32.
+- temporary test accounts=0.
+
+QUnit
+- /tests/qunit/qunit.html: 17 tests completed, 41 assertions, 0 failed, 0 skipped, 0 todo.
+- No console errors were recorded on the QUnit page.
+
+Result
+- Final regression passed. Login protection, role-based pages, approval-only student data, XML export protection and the QUnit suite are all working after the recent signup and CSS changes.

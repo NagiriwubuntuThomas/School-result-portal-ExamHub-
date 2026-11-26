@@ -1,0 +1,14 @@
+.classpath
+.project
+.settings/
+.metadata/
+target/
+build/
+bin/
+*.class
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/

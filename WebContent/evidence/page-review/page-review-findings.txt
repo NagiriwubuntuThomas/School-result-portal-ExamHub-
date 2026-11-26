@@ -1,0 +1,78 @@
+ExamHub remaining pages review
+Date: 2026-11-26
+Mode: read-only review. No application files were changed.
+
+Live HTTP check
+- 25 HTML pages were requested from Tomcat.
+- 4 public pages returned 200: index.html, login.html, signup.html, tests/qunit/qunit.html.
+- 21 role pages returned 302 to login.html for anonymous users.
+- Browser checks on public pages showed no console errors and no failed requests.
+
+Real problems found
+
+1. Registrar account links are placeholders
+- registrar/dashboard.html:104,167
+- registrar/students.html:104,167
+- registrar/results.html:104,167
+- registrar/statistics.html:104,167
+- registrar/review.html:101,164
+- registrar/xml-export.html:59,98,99
+The Profile and Settings links use href="#" and have no handler. No registrar profile or settings page exists. assets/js/app.js:50-72 only opens and closes the profile menu.
+
+2. Notification buttons are inert
+- lecturer/dashboard.html:117
+- lecturer/marks-entry.html:130
+- lecturer/class-results.html:125
+- registrar/dashboard.html:149
+- registrar/students.html:149
+- registrar/results.html:149
+- registrar/statistics.html:149
+- registrar/review.html:146
+These buttons have no href, no ID and no JavaScript handler. Student pages use working anchors to notifications.html instead.
+
+3. Marks entry draft restore cannot work
+- assets/js/marks-controller.js:78-81
+- assets/js/marks-model.js:269-292
+After every successful API load, all module drafts are cleared before start(), so the localStorage restoration path cannot recover unsaved marks. The page still tells lecturers that unsaved changes stay in the browser.
+
+4. Marks entry Add Row can use the demo catalog
+- assets/js/marks-model.js:205-210
+- assets/js/marks-model.js:318-352
+- assets/js/marks-model.js:25-34
+- lecturer/marks-entry.html:19,30-31
+setCatalog() replaces this.catalog with live API data, but availableStudents() and addRow() still read the hard-coded CATALOG.students. Live students may not be offered correctly.
+
+5. Class Results module list is still hard-coded
+- assets/js/class-results.js:176-178
+- assets/js/class-results.js:190-196
+- assets/js/class-results.js:247-249
+- assets/js/marks-model.js:18-24
+- lecturer/class-results.html:16,184
+Result rows come from the live API, but the module dropdown and module averages use the static demo catalog. Live-only modules cannot be selected and chart labels can be wrong.
+
+6. Inconsistent app.js cache version
+- app.js?v=6: student/dashboard.html:310, student/results.html:310, student/my-modules.html:216, student/notifications.html:216, student/profile.html:207, student/transcript.html:321, lecturer/profile.html:160
+- app.js?v=5: all remaining role pages, including registrar/dashboard.html:331 and lecturer/dashboard.html:336
+Different cached copies of shared app.js can be served across the app.
+
+7. Malformed table row markup in My Modules
+- assets/js/student-portal.js:204-208
+The Pass/Fail badge span is appended directly to <tr> instead of being wrapped in a <td>. The browser corrects it, but the HTML is invalid.
+
+Minor / acceptable notes
+- index.html is an intentional redirect shell and qunit.html is a test harness.
+- Transcript and some registrar pages keep hard-coded fallback identity labels that are replaced when the profile API succeeds.
+- Some JS comments and unreachable fallback messages still say "demo" or "preview" even though the pages are configured to live APIs.
+- Registrar filter handlers are rebound on refresh; redundant but not visibly broken.
+- Student result statuses treat any non-false value as PASS; acceptable only because the API normalises passed.
+
+No findings
+- Missing local CSS, JS, image or XSLT references.
+- Duplicate element IDs.
+- Mojibake or encoding problems.
+- Front-end API URLs that do not exist in web.xml or servlet classes.
+- Empty or stale placeholder product pages.
+- Wrong-role navigation between portals.
+
+Result
+- The live pages are intact and protected, but the items above are real unfinished UI/data issues. They were reported only; no fixes were applied during this review.

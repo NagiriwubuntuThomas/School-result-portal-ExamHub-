@@ -1,0 +1,131 @@
+ExamHub Evidence - Lecturer Portal Pages
+Date: 2026-11-25
+Status: Complete
+
+Objective
+- Add the missing lecturer portal pages as real pages backed by live APIs.
+- Use the exact requested sidebar labels on every lecturer page.
+- Preserve the existing Java Servlet, JDBC, MySQL, vanilla JS, Chart.js and QUnit stack.
+
+Source files added
+- WebContent/assets/js/lecturer-portal.js
+- WebContent/lecturer/my-modules.html
+- WebContent/lecturer/my-students.html
+- WebContent/lecturer/submit-results.html
+- WebContent/lecturer/submission-history.html
+- WebContent/lecturer/reports.html
+- WebContent/lecturer/profile.html
+- WebContent/evidence/lecturer-portal/portal-pages-evidence.txt
+
+Source files changed
+- WebContent/assets/js/app.js
+- WebContent/lecturer/dashboard.html
+- WebContent/lecturer/marks-entry.html
+- WebContent/lecturer/class-results.html
+
+Deployment files added or changed
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/js/lecturer-portal.js
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/assets/js/app.js
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/lecturer/*.html
+- .metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/ExamHub/evidence/lecturer-portal/portal-pages-evidence.txt
+
+No Java, SQL, servlet mapping, XML or database data was changed in this phase.
+
+Navigation added to all nine lecturer pages
+- Dashboard
+- My Modules
+- My Students
+- Marks Entry
+- Class Results
+- Submit Results
+- Submission History
+- Reports
+- My Profile
+- Logout
+
+The nav group title is "Lecturer Portal". The old "Assigned Modules" sidebar link now
+opens my-modules.html. The old "#" profile and Settings links were removed.
+
+Live API backing
+- My Modules, My Students, Submit Results, Submission History and Reports read
+  /ExamHub/api/lecturer/results with the authenticated session.
+- Submit Results posts { moduleId } to /ExamHub/api/lecturer/submit.
+- My Profile reads /ExamHub/api/profile through app.js and data-profile fields.
+- No marks, grades, students, modules or profile values are invented in the browser.
+
+Static checks
+- node --check passed for app.js and lecturer-portal.js.
+- Static HTML check: 9 lecturer HTML files.
+- Duplicate IDs: none.
+- Missing local file references: none.
+- Mojibake patterns: none.
+- Fake href="#" links in lecturer pages: none.
+- Deployment hash check: all 11 changed source files match the deployed files.
+
+Browser checks with an authenticated lecturer session
+- Session was established through /ExamHub/login. Credentials are not recorded here.
+- /ExamHub/api/profile returned HTTP 200 on every checked page.
+- /ExamHub/api/lecturer/results returned HTTP 200 on every data page.
+- Browser console errors: none on any checked page.
+
+Live page results
+- My Modules: 4 module rows; cards showed 4 modules, 8 students, 32 results and
+  0 not released. Active nav: My Modules.
+- My Students: 8 student rows; programme filter had 2 options; search field present.
+  Active nav: My Students.
+- Submit Results: 4 module rows. All buttons were disabled because all 32 results are
+  already APPROVED. Each disabled button showed "No draft or rejected results for this
+  module." Active nav: Submit Results.
+- Submission History: filters loaded with 5 status options and 5 module options. The
+  empty state was shown because no result currently has a server submission timestamp.
+  Active nav: Submission History.
+- Reports: Chart.js loaded locally. Three canvases rendered with data. Cards showed
+  32 saved results, 84.4% pass rate, 73.59 average total and 4 modules.
+  Active nav: Reports.
+- My Profile: displayed Gracie, Lecturer, Kigali Independent University (ULK) and
+  2025/2026 from the profile API. Active nav: My Profile.
+- Dashboard, Marks Entry and Class Results: full sidebar loaded, correct active nav,
+  no console errors. The existing Marks Entry Submit for Review button still exists
+  and remains disabled for the current approved state.
+
+Controlled submit wiring check without changing academic data
+- The live submit page was loaded normally.
+- The browser fetch function was stubbed after load, then Refresh was clicked.
+- One live result row was changed only in the browser copy to DRAFT.
+- The module 1 button became enabled with title "Submit all saved results for this
+  module." Other buttons stayed disabled.
+- Clicking the enabled button produced one stubbed POST to /api/lecturer/submit with
+  body {"moduleId":1}.
+- No real /api/lecturer/submit request reached the server.
+- Feedback showed the server message: "WF lecturer portal check: submit request
+  prepared."
+- Browser console errors: none.
+- The page was then navigated away, removing the stub. No database data was changed.
+
+Regression check
+- QUnit at http://localhost:8080/ExamHub/tests/qunit/qunit.html:
+  17 tests completed, 0 failed, 0 skipped, 0 todo.
+  41 assertions of 41 passed, 0 failed.
+  Browser console errors: none.
+
+Problems found and resolved
+- Problem: after a successful submit, the server message was immediately replaced by
+  "Live lecturer data loaded." because load() always wrote to the same feedback area.
+  Fix: load() accepts a quiet flag; submitModule() reloads quietly so the submit
+  message stays visible. Verified by the controlled submit check above.
+- Problem: My Profile showed "—" for University even though the API returned
+  "Kigali Independent University (ULK)". Cause: app.js?v=5 was cached before the
+  university field mapping was added. Fix: profile.html now loads app.js?v=6.
+  Verified by the live profile check above.
+- Problem: browser caching could keep the old lecturer-portal.js after the feedback
+  fix. Fix: pages now load lecturer-portal.js?v=2.
+
+Limitations
+- The enabled submit path was verified with a local fetch stub so no real workflow
+  status was changed. The real submit endpoint was already verified in WF2 and WF6.
+- Git remains unavailable on PATH and the workspace is not a Git repository, so no
+  commit was created.
+
+Final state
+All requested lecturer pages and sidebar items are live, use real backend data, and
+pass the static, browser and QUnit checks.

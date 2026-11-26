@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+    <xs:annotation>
+        <xs:documentation>
+            ExamHub registrar results export schema.
+            Validation rules come from the university assignment: registration
+            and module code patterns, mark ranges and allowed credit values.
+        </xs:documentation>
+    </xs:annotation>
+
+    <xs:simpleType name="regNumberType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="ULK/[0-9]{4}/[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="moduleCodeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="creditsType">
+        <xs:restriction base="xs:int">
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="2"/>
+            <xs:enumeration value="3"/>
+            <xs:enumeration value="4"/>
+            <xs:enumeration value="5"/>
+            <xs:enumeration value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="caMarkType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="examMarkType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="60"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="totalType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="gradeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="FIRST_CLASS"/>
+            <xs:enumeration value="MIDDLE_CLASS"/>
+            <xs:enumeration value="LOWER_CLASS"/>
+            <xs:enumeration value="FAILED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="statusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PASS"/>
+            <xs:enumeration value="FAIL"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="boundedMarkType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="maximum" type="xs:decimal" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:element name="resultsExport">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="grading" minOccurs="1" maxOccurs="1">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="passMark" type="xs:decimal"/>
+                            <xs:element name="caMax" type="xs:decimal"/>
+                            <xs:element name="examMax" type="xs:decimal"/>
+                            <xs:element name="firstClassMin" type="xs:decimal"/>
+                            <xs:element name="middleClassMin" type="xs:decimal"/>
+                            <xs:element name="lowerClassMin" type="xs:decimal"/>
+                            <xs:element name="firstClassLabel" type="gradeType"/>
+                            <xs:element name="middleClassLabel" type="gradeType"/>
+                            <xs:element name="lowerClassLabel" type="gradeType"/>
+                            <xs:element name="failedLabel" type="gradeType"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="students" minOccurs="1" maxOccurs="1">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="student" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="name" type="xs:string"/>
+                                        <xs:element name="modules" minOccurs="1" maxOccurs="1">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="module" minOccurs="1" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="moduleName" type="xs:string"/>
+
+                                                                <xs:element name="caMark" minOccurs="1" maxOccurs="1">
+                                                                    <xs:complexType>
+                                                                        <xs:simpleContent>
+                                                                            <xs:extension base="caMarkType">
+                                                                                <xs:attribute name="maximum"
+                                                                                              type="xs:decimal"
+                                                                                              use="required"
+                                                                                              fixed="40"/>
+                                                                            </xs:extension>
+                                                                        </xs:simpleContent>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+
+                                                                <xs:element name="examMark" minOccurs="1" maxOccurs="1">
+                                                                    <xs:complexType>
+                                                                        <xs:simpleContent>
+                                                                            <xs:extension base="examMarkType">
+                                                                                <xs:attribute name="maximum"
+                                                                                              type="xs:decimal"
+                                                                                              use="required"
+                                                                                              fixed="60"/>
+                                                                            </xs:extension>
+                                                                        </xs:simpleContent>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+
+                                                                <xs:element name="total" minOccurs="1" maxOccurs="1">
+                                                                    <xs:complexType>
+                                                                        <xs:simpleContent>
+                                                                            <xs:extension base="totalType">
+                                                                                <xs:attribute name="maximum"
+                                                                                              type="xs:decimal"
+                                                                                              use="required"
+                                                                                              fixed="100"/>
+                                                                            </xs:extension>
+                                                                        </xs:simpleContent>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+
+                                                                <xs:element name="grade" type="gradeType"/>
+                                                                <xs:element name="status" type="statusType"/>
+                                                            </xs:sequence>
+
+                                                            <xs:attribute name="code" type="moduleCodeType" use="required"/>
+                                                            <xs:attribute name="credits" type="creditsType" use="required"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+
+                                    <xs:attribute name="regNumber" type="regNumberType" use="required"/>
+                                    <xs:attribute name="programme" type="xs:string" use="required"/>
+                                    <xs:attribute name="creditWeightedAverage" type="totalType" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+
+            <xs:attribute name="university" type="xs:string" use="required"/>
+            <xs:attribute name="academicYear" type="xs:string" use="required"/>
+            <xs:attribute name="generatedBy" type="xs:string" use="required"/>
+            <xs:attribute name="generatedAt" type="xs:string" use="required"/>
+            <xs:attribute name="passMark" type="xs:decimal" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

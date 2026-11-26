@@ -1,0 +1,33 @@
+ExamHub login/signup CSS update evidence
+Date: 2026-11-26
+
+Files changed
+- WebContent/assets/css/auth.css
+- WebContent/login.html
+- WebContent/signup.html
+
+Change applied
+- Updated .brand-features li to centered alignment, 13px gap, #f0f5ff text, .96rem size and weight 500.
+- Updated .brand-features li svg to 21x21px with 3px padding, #a8d0ff colour, subtle blue border and background, and 7px radius.
+- Updated .brand-bottom to #aebdd8, .79rem and .015em letter spacing.
+- Replaced the form panel styles with the supplied gradient auth panel, wider translucent auth card, top accent bar, card-arrive animation and blur effect.
+- Updated .mobile-logo spacing to 10px gap and 25px bottom margin.
+- Bumped auth.css from ?v=7 to ?v=8 in login.html and signup.html to prevent stale cached CSS.
+
+Deployment
+- Updated files copied to the Tomcat staging deployment.
+- SHA-256 hashes match between source and deployed files.
+
+Browser verification
+- login.html and signup.html both request assets/css/auth.css?v=8 and receive a successful response.
+- Computed styles on both pages confirm:
+  - brand feature alignment = center, gap = 13px, font weight = 500
+  - brand feature icon = 21px, padding = 3px, border radius = 7px
+  - auth card max width = 510px, border radius = 25px, animation = card-arrive
+  - auth panel position = relative with the supplied radial and linear gradients
+  - auth card ::before accent bar is present with height = 3px
+- No console errors were recorded.
+- No failed CSS requests were recorded.
+
+Result
+- The supplied login-page CSS is applied to both the login and student signup pages.

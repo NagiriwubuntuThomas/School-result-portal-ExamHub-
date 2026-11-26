@@ -1,0 +1,123 @@
+ExamHub lecturer approval phase - verification evidence
+Date: 2026-11-26
+
+Scope
+- Added public lecturer account requests with registrar approval.
+- Added registrar request review, approve and reject screens backed by live servlets.
+- Kept student signup as STUDENT-only and kept student identity session-based.
+- No framework, UI kit or new client-side library was introduced.
+
+Files changed or added
+
+Java:
+- src/main/java/com/examhub/model/LecturerRequestInfo.java (new)
+- src/main/java/com/examhub/dao/UserDao.java
+- src/main/java/com/examhub/web/LecturerSignupServlet.java (new)
+- src/main/java/com/examhub/web/LecturerRequestsServlet.java (new)
+- src/main/java/com/examhub/web/LecturerDecisionServlet.java (new)
+- src/main/java/com/examhub/web/JsonModels.java
+- WebContent/WEB-INF/web.xml
+
+Database:
+- database/lecturer_signup_approval.sql (new; creates lecturers and lecturer_requests)
+
+Public pages and scripts:
+- WebContent/login.html
+- WebContent/assets/js/login.js
+- WebContent/lecturer-signup.html (new)
+- WebContent/assets/js/lecturer-signup.js (new)
+
+Registrar pages and scripts:
+- WebContent/registrar/lecturer-approvals.html (new)
+- WebContent/assets/js/lecturer-approvals.js (new)
+- WebContent/assets/js/registrar-notifications.js
+- WebContent/registrar/notifications.html
+- Navigation link added to all other registrar HTML pages.
+
+Static checks
+
+- javac: 52 class files compiled with Tomcat 9 servlet-api.jar and the project MySQL driver. COMPILE_OK=true.
+- node --check passed for lecturer-signup.js, lecturer-approvals.js, registrar-notifications.js and login.js.
+- HTML checker: 31 HTML files, app.js versions=6, problems=0.
+  Checked duplicate IDs, href="#", javascript:void, inert/fake notification items, mojibake, local CSS/JS/image references,
+  required IDs on both new pages, absence of a browser role field, and the registrar approvals nav link on all registrar pages.
+- web.xml parsed as well-formed XML. Lecturer servlet declarations and mappings are present.
+
+Deployment
+
+- Source root: D:\ExamHubProject\ExamHub\WebContent
+- Tomcat staging root: D:\ExamHubProject\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ExamHub
+- Compiled classes, web.xml, all HTML files and the four changed JavaScript files were copied to staging.
+- SHA-256 comparison: files=88, bad=0.
+
+Login regression after server restart
+
+The server restart published the new Java classes. The first login query joined the not-yet-created lecturers table,
+so sign-in returned "Sign-in is temporarily unavailable". UserDao was changed so the base login query no longer
+requires that table. Lecturer display names are read by a separate optional lookup that fails quietly if the table
+is absent. The fix was compiled and deployed with the hash check above.
+
+Live endpoint checks with real sessions:
+- Thomas (STUDENT): 302 to /student/dashboard.html; /api/profile role=STUDENT, studentId=6.
+- Gracie (LECTURER): 302 to /lecturer/dashboard.html; /api/profile role=LECTURER.
+- alice (REGISTRAR): 302 to /registrar/dashboard.html; /api/profile role=REGISTRAR.
+- NOELLA (STUDENT): 302 to /student/dashboard.html; /api/profile role=STUDENT, studentId=15.
+No credential value is recorded in this file.
+
+Browser checks
+
+- /login.html: loaded with status 200, no console errors, login.js?v=4, and the "Request an account" link to lecturer-signup.html.
+- /lecturer-signup.html: loaded with status 200, no console errors, signup form present, Staff ID field present,
+  script lecturer-signup.js?v=1, and no browser-supplied role field.
+- Anonymous /registrar/lecturer-approvals.html: 302 to /login.html.
+- Anonymous GET /api/registrar/lecturer-requests: 401.
+- Student session GET /api/registrar/lecturer-requests: 403.
+- Student session GET /registrar/lecturer-approvals.html: 403.
+- QUnit at /tests/qunit/qunit.html: 17 tests completed, 41 assertions, 0 failed, 0 skipped, 0 todo. No console errors.
+
+NOELLA default data change
+
+The user explicitly requested default data for the pre-existing NOELLA student account and chose to copy Thomas's data.
+A single database transaction copied Thomas's four existing approved results to NOELLA. No new or invented marks were
+created; the CA marks, exam marks and APPROVED status were copied exactly from Thomas's rows.
+
+Verified after the copy:
+- NOELLA enrollments=4, results=4.
+- AWP401 ca=35.00 exam=52.00 status=APPROVED
+- DBM401 ca=32.00 exam=55.00 status=APPROVED
+- NWS401 ca=36.00 exam=48.00 status=APPROVED
+- SAD401 ca=30.00 exam=50.00 status=APPROVED
+- NOELLA's live /api/student/results response contains four result rows.
+
+Name correction after user request
+
+The user asked to change NOELLA's full name to "Dusingizimana Noella". One student row was updated in a transaction,
+matched by registration number ULK/2026/010. Verification:
+- before = Niyonzima Noalla
+- updated rows = 1
+- after = NOELLA | ULK/2026/010 | Dusingizimana Noella
+No username, registration number, role, enrolment or mark was changed by this update.
+
+Problems found and current blocker
+
+- The application MySQL user examhub_app has data read/write privileges but does not have CREATE TABLE privilege.
+  Running database/lecturer_signup_approval.sql with that user failed with "CREATE command denied".
+- Consequently examhub.lecturers and examhub.lecturer_requests still do not exist.
+- The public lecturer submit flow, registrar approval/reject flow and registrar notification row could not be tested
+  end to end because those endpoints require the missing tables.
+- Login and all pre-existing role pages continue to work despite the missing tables after the UserDao fix.
+
+Remaining work
+
+1. Apply database/lecturer_signup_approval.sql with a MySQL admin account.
+2. Confirm both new tables exist.
+3. Test: public request, duplicate rules, registrar list, notification row, approval, rejection, wrong-role 403 and
+   new lecturer login.
+4. Remove temporary test request/account data created for those tests.
+5. Delete temporary admin credentials file if one was used.
+
+Result so far
+
+- Source, static checks, compilation, deployment hashes, login regression, role protection, public page checks,
+  QUnit and the requested NOELLA data copy all passed.
+- The lecturer approval workflow itself remains unverified until the two MySQL tables are created by an admin.
